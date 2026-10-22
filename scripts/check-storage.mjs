@@ -37,7 +37,7 @@ if (!url || !key) {
         ...(key.startsWith('sb_secret_') ? {} : { Authorization: `Bearer ${key}` }),
         Prefer: 'count=exact'
       };
-      const columns = 'id,created_at,role,name,email,email_normalized,phone,meeting_language,availability,book_title,book_author,motivation,locale,status,privacy_notice_version';
+      const columns = 'id,created_at,role,group_id,session_id,name,email,email_normalized,phone,meeting_language,availability,book_title,book_author,motivation,locale,status,privacy_notice_version';
       const tableUrl = `${url.replace(/\/$/, '')}/rest/v1/registrations?select=${columns}`;
       const response = await fetch(tableUrl, { method: 'HEAD', headers, signal: AbortSignal.timeout(8000) });
       if (!response.ok) {

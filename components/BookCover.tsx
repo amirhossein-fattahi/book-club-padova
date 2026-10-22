@@ -7,7 +7,7 @@ interface BookCoverProps {
 
 /**
  * Renders a CSS-gradient "book cover" so we don't depend on external images
- * or ship broken <img> links while running on simulated data.
+ * or ship broken image links when a published book has no uploaded cover artwork.
  */
 export default function BookCover({
   title,

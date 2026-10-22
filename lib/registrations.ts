@@ -1,12 +1,15 @@
 /** Shared field limits and validation; this module contains no secrets. */
+import { findJoinableSession } from './catalogue';
+
 export const REGISTRATION_ROLES = ['reader', 'facilitator', 'cohost', 'outreach', 'venue'] as const;
 export type RegistrationRole = (typeof REGISTRATION_ROLES)[number];
 export type MeetingLanguage = 'it' | 'en' | 'either';
-export const PRIVACY_NOTICE_VERSION = '2026-10-11';
+export const PRIVACY_NOTICE_VERSION = '2026-10-22';
 
 export const FIELD_LIMITS = {
   name: 120, email: 254, phone: 40, role: 20, meetingLanguage: 10,
-  availability: 300, bookTitle: 200, bookAuthor: 160, why: 1500, locale: 2
+  availability: 300, bookTitle: 200, bookAuthor: 160, why: 1500, locale: 2,
+  groupId: 100, sessionId: 100
 } as const;
 
 export type FormState = {
@@ -20,6 +23,8 @@ export type FormState = {
 
 export interface Registration {
   role: RegistrationRole;
+  group_id: string;
+  session_id: string;
   name: string;
   email: string;
   phone: string;
@@ -36,7 +41,7 @@ export class RegistrationStorageError extends Error {
   constructor(public readonly code: string) { super(code); }
 }
 
-export function validateRegistration(formData: FormData): {
+export function validateRegistration(formData: FormData, resolveSession = findJoinableSession): {
   registration?: Registration;
   fields: Record<string, string>;
   fieldErrors: Record<string, string>;
@@ -52,9 +57,28 @@ export function validateRegistration(formData: FormData): {
     else if (text.length > limit) fieldErrors[field] = 'tooLong';
     else if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(text)) fieldErrors[field] = 'invalid';
   }
+  const hasContext = Boolean(fields.groupId || fields.sessionId);
+  if (hasContext) {
+    if (fields.role !== 'reader' || !fields.groupId || !fields.sessionId) {
+      fieldErrors.groupId = 'invalid';
+      fieldErrors.sessionId = 'invalid';
+    } else {
+      const selected = resolveSession(fields.groupId, fields.sessionId);
+      if (!selected) {
+        fieldErrors.groupId = 'invalid';
+        fieldErrors.sessionId = 'invalid';
+      } else {
+        // Resolve all session metadata on the server; hidden fields are not trusted.
+        fields.meetingLanguage = selected.group.meetingLanguage;
+        fields.bookTitle = selected.group.title;
+        fields.bookAuthor = selected.group.author;
+      }
+    }
+  }
   for (const field of ['name', 'email', 'role', 'meetingLanguage', 'locale']) {
     if (!fields[field] && !fieldErrors[field]) fieldErrors[field] = 'required';
   }
+  if (fields.role === 'facilitator' && !fields.bookTitle) fieldErrors.bookTitle = 'required';
   if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) fieldErrors.email = 'invalid';
   if (fields.name && /[\r\n]/.test(fields.name)) fieldErrors.name = 'invalid';
   if (fields.role && !REGISTRATION_ROLES.includes(fields.role as RegistrationRole)) fieldErrors.role = 'invalid';
@@ -64,6 +88,8 @@ export function validateRegistration(formData: FormData): {
   if (Object.keys(fieldErrors).length) return { fields, fieldErrors };
   const registration: Registration = {
     role: fields.role as RegistrationRole,
+    group_id: fields.groupId,
+    session_id: fields.sessionId,
     name: fields.name,
     email: fields.email.toLowerCase(),
     phone: fields.phone,
@@ -85,6 +111,7 @@ interface RecruitmentDependencies {
   save: (registration: Registration) => Promise<'submitted' | 'duplicate'>;
   notify: (registration: Registration) => Promise<void>;
   reportError?: () => void;
+  resolveSession?: typeof findJoinableSession;
 }
 
 /** Dependencies are explicit so failures and retries can be tested without accounts. */
@@ -92,7 +119,7 @@ export function createRecruitmentHandler(dependencies: RecruitmentDependencies) 
   return async (formData: FormData): Promise<FormState> => {
     const trap = formData.get('company');
     if (typeof trap === 'string' && trap.trim()) return { status: 'success' };
-    const { registration, fields, fieldErrors } = validateRegistration(formData);
+    const { registration, fields, fieldErrors } = validateRegistration(formData, dependencies.resolveSession);
     if (!registration) return { status: 'error', error: 'invalid', fields, fieldErrors };
     if (dependencies.checkConfiguration()) return { status: 'error', error: 'configuration', fields };
     try {

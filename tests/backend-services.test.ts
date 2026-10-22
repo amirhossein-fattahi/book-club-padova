@@ -6,7 +6,7 @@ import { checkCaptchaConfiguration, escapeHtml, rateLimitKey, verifyCaptcha } fr
 import { PRIVACY_NOTICE_VERSION, type Registration } from '../lib/registrations';
 
 const registration: Registration = {
-  role: 'reader', name: 'Test Reader', email: 'test@example.invalid', phone: '', meeting_language: 'either',
+  role: 'reader', group_id: '', session_id: '', name: 'Test Reader', email: 'test@example.invalid', phone: '', meeting_language: 'either',
   availability: '', book_title: '', book_author: '', motivation: '', locale: 'it', privacy_notice_version: PRIVACY_NOTICE_VERSION
 };
 
@@ -101,6 +101,20 @@ test('health rejects missing private rate-limit schema even when table is reacha
   assert.deepEqual(await checkPersistenceHealth(), { status: 'error', storage: 'supabase', code: 'RATE_LIMIT_SCHEMA_MISSING' });
 });
 
+test('health fails closed when the session-context upgrade has not been applied', async (t) => {
+  setEnvironment(t);
+  let requests = 0;
+  t.mock.method(globalThis, 'fetch', async (url: string, init?: RequestInit) => {
+    requests++;
+    assert.equal(init?.method, 'HEAD');
+    assert.ok(url.includes('group_id'));
+    assert.ok(url.includes('session_id'));
+    return json({ code: '42703', message: 'Private schema error' }, 400);
+  });
+  assert.deepEqual(await checkPersistenceHealth(), { status: 'error', storage: 'supabase', code: 'DATABASE_SCHEMA_MISSING' });
+  assert.equal(requests, 1);
+});
+
 test('durable rate limit sends HMAC keys only, checks email+trusted IP and fails closed', async (t) => {
   setEnvironment(t);
   const calls: Array<{ p_key: string; p_limit: number; p_window_seconds: number }> = [];
@@ -160,7 +174,7 @@ test('organizer HTML escapes user text and logs no submitted PII/provider error 
   assert.ok(request?.html.includes('&lt;a href=&quot;https://evil.invalid&quot;&gt;'));
   assert.equal(request?.html.includes('<a href="https://evil.invalid">'), false);
   assert.equal(request?.html.includes('<img src=x'), false);
-  assert.equal(request?.subject, 'Book club interest: reader');
+  assert.equal(request?.subject, 'Circolo del Libro: New group updates request');
   const output = JSON.stringify(logged);
   assert.equal(output.includes('PRIVATE-PROVIDER-BODY'), false);
   assert.equal(output.includes('test@example.invalid'), false);

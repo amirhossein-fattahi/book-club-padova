@@ -31,7 +31,13 @@ export async function saveLocalRegistration(directory: string, registration: Reg
   const operation = previous.catch(() => undefined).then(async () => {
     await fs.mkdir(directory, { recursive: true });
     const rows = await readRows(target);
-    if (rows.some((row) => row.role === registration.role && row.email.trim().toLowerCase() === registration.email)) return 'duplicate' as const;
+    if (rows.some((row) => row.role === registration.role &&
+      row.email.trim().toLowerCase() === registration.email &&
+      (row.group_id ?? '') === registration.group_id &&
+      (row.session_id ?? '') === registration.session_id &&
+      (registration.role !== 'facilitator' ||
+        ((row.book_title ?? '').trim().toLowerCase() === registration.book_title.trim().toLowerCase() &&
+         (row.book_author ?? '').trim().toLowerCase() === registration.book_author.trim().toLowerCase())))) return 'duplicate' as const;
     rows.push({ ...registration, id: randomUUID(), created_at: new Date().toISOString(), status: 'new' });
     const temporary = path.join(directory, `.registrations-${randomUUID()}.tmp`);
     try {

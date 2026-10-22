@@ -1,17 +1,41 @@
-# Make recruitment registrations reliable
+# Deploy the book-club catalogue and registrations
 
-Use this guide to configure Supabase and deploy the new recruitment site. The
+Use this guide to configure Supabase and deploy the book-club platform. The
 public website can be viewed without a database, but production registration
 forms are enabled only after durable storage passes its health check and a public
-organizer email is configured. A stored registration expresses interest; the
-organizer still needs to follow up and confirm books, hosts and venues.
+organizer email is configured. A stored join request identifies the selected club
+and session; the organizer confirms attendance personally. A narrator proposal
+does not automatically create a public group.
 
-**Verified on 12 October 2026:** the existing Supabase project has been resumed,
-the additive migration is applied, and both live interest forms save correctly.
-The older 7 reader records and 1 facilitator application remain in their legacy
-tables. New applications go to `registrations`. The two labelled website tests
-have status `withdrawn`. The guide below is for future setup and recovery; you do
-not need to create another project or replace working keys.
+**22 October revision — unpublished:** add the real books and session details
+using [ADD_BOOK_CLUBS.md](ADD_BOOK_CLUBS.md), then review the local preview before
+deployment. Do not push to `main` until ready to publish; Vercel deploys it
+automatically. The live website still serves the earlier revision.
+
+**Historical verification, 12 October:** the existing Supabase project was
+resumed and the original migration applied. Both earlier interest forms saved
+correctly. The 7 legacy reader records and 1 facilitator application were
+preserved, and two labelled test records were marked `withdrawn`. This is not a
+current health check or verification of the new session fields.
+
+## Upgrade the existing project before deploying this revision
+
+1. Export the existing registration tables privately before changing the schema.
+   Keep the exports outside this repository and never upload them to GitHub.
+2. In the existing project's SQL Editor, run the complete
+   `supabase/migrations/20261022_group_sessions.sql`. The original 11 October
+   migration must already be present. For a fresh project, use the complete
+   `supabase/schema.sql` instead.
+3. The upgrade adds `group_id` and `session_id` with blank defaults for existing
+   rows. It replaces the broader email/role uniqueness rule with email/role/group/
+   session uniqueness, so a reader can join multiple sessions. Narrator proposals
+   also include the normalized book title and author in their duplicate identity,
+   allowing one narrator to propose several books. The upgrade preserves existing
+   records and private table permissions.
+4. Run `npm run check:storage` with the intended environment. The updated health
+   check requires the session columns and index; do not deploy around a failure.
+5. Complete the release checks and deployment steps below. Keep the same working
+   project, URL and keys; this update does not require another Supabase account.
 
 ## 1. Restore an existing Supabase project or create one
 
@@ -35,9 +59,9 @@ A publishable/`anon` key is not the server key required here. Secret and
 `service_role` keys bypass database row policies and belong only in server
 environment variables. See [Supabase's API key guide](https://supabase.com/docs/guides/getting-started/api-keys).
 
-Supabase Free currently pauses inactive projects after a week and has no automatic
-backups. Review [the plan details](https://supabase.com/pricing) and keep a private
-registration export during recruitment. The [backup guide](https://supabase.com/docs/guides/platform/backups)
+Review the current [Supabase plan details](https://supabase.com/pricing), including
+inactivity and backup conditions, and keep a private registration export. The
+[backup guide](https://supabase.com/docs/guides/platform/backups)
 explains manual backups. Keep exports outside the repository and delete them under
 the same retention policy as the live records.
 
@@ -99,7 +123,7 @@ That development file is not the public website's database.
 
 With a Git integration configured for `main`, subsequent pushes to `main` deploy
 automatically. Verify the deployment status and exact revision before sharing it.
-You can use the existing `*.vercel.app` address for recruitment. A custom domain is
+You can use the existing `*.vercel.app` address. A custom domain is
 optional; if added, update the public site URL and regenerate/scan the QR code.
 Check provider plan limits and domain renewal pricing before buying anything.
 
@@ -136,41 +160,48 @@ emails or IP addresses.
 
 ## 6. Verify storage and follow-up before advertising
 
-Use an organizer-controlled email and clearly labelled test details. Complete one
-production interest registration, reload the page and verify the row in Supabase
-→ Table Editor → `registrations`. Confirm that a repeated email/role submission
-does not create a duplicate. Check the Italian and English forms, error messages,
-phone screen layout, keyboard navigation and actual printed QR.
+Use an organizer-controlled email and clearly labelled test details. After
+deployment, request to join a real listed session and verify the row in Supabase
+→ Table Editor → `registrations`, including the correct `group_id` and
+`session_id`. Repeat that request to check duplicate handling, then request a
+different session with the same email and check that it creates a separate row.
+Submit two different book proposals from the same narrator email and verify both
+rows. Repeat one title/author proposal to check that it does not create another
+row. A book title is required; book author and phone are optional.
+Check the Italian and English forms, error messages, mobile layout, keyboard
+navigation and actual printed QR. Mark the test rows `withdrawn` afterward.
 
-Before publishing recruitment, confirm these operational details:
+Before sharing the deployed website, confirm these operational details:
 
 - The public organizer inbox is monitored and the privacy/contact page accurately
   names the organizer, purposes, processors, rights and retention/deletion process.
-- Recruitment records and private exports are reviewed monthly and removed after
+- Registration records and private exports are reviewed monthly and removed after
   six months or an applicable deletion request. This is a manual organizer task.
 - Someone checks the database daily, replies within the published response time
   and keeps application/follow-up notes privately.
-- Café names are described as candidates until their owner explicitly agrees.
-  Free drinks, dates, book titles and facilitators are advertised only after confirmation.
-- Registrations are interest requests. Host selection and event confirmation are
-  handled personally; the site does not automatically allocate seats.
+- Public group listings use the real agreed venue, narrator, book, language,
+  future session times and cost. Unconfirmed arrangements remain private drafts.
+- Join requests and narrator proposals are reviewed personally; the site does not
+  automatically allocate seats. Update `enrollment` when capacity is reached or
+  registration closes.
 - Private exports exist and a failed/paused database is addressed before more
   invitations are shared. Mark labelled test records `withdrawn` after verification
-  and exclude them from recruitment counts; delete them under the retention policy.
+  and exclude them from participant counts; delete them under the retention policy.
 
-For the founding launch, recruit 3–4 prospective facilitators and secure one café.
-A first meetup can introduce the club, hear proposed books and choose the reading
-schedule. Announce its exact address, language, date, duration and refreshments
-only when those details are agreed. No full-book reading deadline is needed for
-that introductory meetup.
+Add books and sessions through `data/groups.ts`, following
+[ADD_BOOK_CLUBS.md](ADD_BOOK_CLUBS.md). Saved narrator proposals are private
+applications, not live catalogue entries. Agree the details and add the listing
+before readers can choose it.
 
 ## Troubleshooting
 
 | Symptom | Check/action |
 |---|---|
 | Website loads but registration is unavailable | Run the read-only storage check; restore a paused project, apply current schema, verify production env and public contact email, then redeploy. |
-| Missing new submissions | Inspect `registrations`; previous versions used separate legacy tables. Confirm the tested deployment and its database project. |
-| Registration rejected as duplicate | The normalized email already exists for that role. Organizer can follow up on its existing row. |
+| Missing new submissions | Inspect `registrations`; match `group_id`/`session_id` for joins. Earlier versions used separate legacy tables. Confirm the tested deployment and its database project. |
+| Registration rejected as duplicate | A join repeats the same email/role/group/session, or a narrator repeats the same book title/author. Follow up on the existing row. Different books and different sessions are allowed. General new-group updates remain one request per email. |
+| A club does not appear | Check that the entry is complete, confirmed, and has at least one valid future session. Check IDs and date/time offsets in `data/groups.ts`. |
+| A listed club cannot accept joins | Check its `enrollment` status, the selected session time, and storage health. Full/closed or expired sessions cannot accept requests. |
 | Anti-spam error after editing CAPTCHA env | Set both Turnstile keys or neither; verify hostname/widget configuration and redeploy. |
 | No organizer alert | Verify both Resend env values and recipient/sender restrictions; check the database independently. |
 | Works in dev but fails under `npm start` | Development JSON storage is intentionally unavailable in production; configure Supabase. |

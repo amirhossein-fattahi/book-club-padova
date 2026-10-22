@@ -11,7 +11,9 @@ const moduleName = process.env.PGLITE_MODULE
   : '@electric-sql/pglite';
 const { PGlite } = await import(moduleName);
 const schema = await readFile(new URL('../supabase/schema.sql', import.meta.url), 'utf8');
-const migration = await readFile(new URL('../supabase/migrations/20261011_recruitment.sql', import.meta.url), 'utf8');
+const originalMigration = await readFile(new URL('../supabase/migrations/20261011_recruitment.sql', import.meta.url), 'utf8');
+const sessionMigration = await readFile(new URL('../supabase/migrations/20261022_group_sessions.sql', import.meta.url), 'utf8');
+const migration = `${originalMigration}\n${sessionMigration}`;
 const legacySchema = schema.slice(0, schema.indexOf('-- Current recruitment storage follows below.'));
 
 const roles = ['anon', 'authenticated', 'service_role'];
@@ -29,13 +31,13 @@ async function asRole(db, role, operation) {
 async function insertRegistration(db, overrides = {}) {
   const row = {
     role: 'reader', name: 'Test Reader', email: 'member@example.test',
-    meeting_language: 'it', locale: 'it', privacy_notice_version: '2026-10-11',
+    meeting_language: 'it', locale: 'it', privacy_notice_version: '2026-10-22', group_id: '', session_id: '', book_title: '', book_author: '',
     ...overrides
   };
   return db.query(
-    `insert into public.registrations (role, name, email, meeting_language, locale, privacy_notice_version)
-     values ($1, $2, $3, $4, $5, $6) returning id, email_normalized, role`,
-    [row.role, row.name, row.email, row.meeting_language, row.locale, row.privacy_notice_version]
+    `insert into public.registrations (role, name, email, meeting_language, locale, privacy_notice_version, group_id, session_id, book_title, book_author)
+     values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) returning id, email_normalized, role, group_id, session_id`,
+    [row.role, row.name, row.email, row.meeting_language, row.locale, row.privacy_notice_version, row.group_id, row.session_id, row.book_title, row.book_author]
   );
 }
 
@@ -58,6 +60,7 @@ async function snapshot(db) {
 
 async function verifySql(t, sql, additive) {
   const db = new PGlite();
+  const repeatableSql = additive ? sessionMigration : sql;
   try {
     await db.exec(`
       create role anon;
@@ -104,6 +107,39 @@ async function verifySql(t, sql, additive) {
         assert.equal(writes.filter((result) => result.status === 'fulfilled').length, 1);
         for (const result of writes.filter((entry) => entry.status === 'rejected')) assert.equal(result.reason.code, '23505');
         assert.equal((await db.query(`select count(*)::integer as count from public.registrations where email_normalized = $1`, ['concurrent@example.test'])).rows[0].count, 1);
+      });
+    });
+
+    await t.test('one reader can join multiple groups and sessions without duplicating a particular request', async () => {
+      await asRole(db, 'service_role', async () => {
+        const email = 'session-reader@example.test';
+        for (const context of [
+          { group_id: 'circle-one', session_id: 'first' },
+          { group_id: 'circle-one', session_id: 'second' },
+          { group_id: 'circle-two', session_id: 'first' },
+          { group_id: '', session_id: '' }
+        ]) await insertRegistration(db, { email, ...context });
+        await expectSqlState(() => insertRegistration(db, { email: email.toUpperCase(), group_id: 'circle-one', session_id: 'first' }), '23505');
+        assert.equal((await db.query('select count(*)::integer as count from public.registrations where email_normalized = $1', [email])).rows[0].count, 4);
+        for (const context of [
+          { group_id: 'circle-one' }, { session_id: 'first' },
+          { role: 'facilitator', group_id: 'circle-one', session_id: 'first' },
+          { group_id: 'x'.repeat(101), session_id: 'first' }
+        ]) await expectSqlState(() => insertRegistration(db, { email: 'invalid-context@example.test', ...context }), '23514');
+      });
+    });
+
+    await t.test('narrators can propose multiple books while equivalent proposals remain unique', async () => {
+      await asRole(db, 'service_role', async () => {
+        const proposal = { role: 'facilitator', email: 'narrator@example.test', book_title: 'Test Book', book_author: 'Test Author' };
+        await insertRegistration(db, proposal);
+        await expectSqlState(() => insertRegistration(db, { ...proposal, email: 'NARRATOR@EXAMPLE.TEST', book_title: ' test book ', book_author: ' TEST AUTHOR ' }), '23505');
+        await insertRegistration(db, { ...proposal, book_title: 'Another Book' });
+        await insertRegistration(db, { ...proposal, book_author: 'Another Author' });
+        assert.equal((await db.query('select count(*)::integer as count from public.registrations where email_normalized = $1', [proposal.email])).rows[0].count, 3);
+        // Book suggestions never change reader update/session duplicate identity.
+        await insertRegistration(db, { email: 'reader-updates@example.test', book_title: 'One' });
+        await expectSqlState(() => insertRegistration(db, { email: 'reader-updates@example.test', book_title: 'Two' }), '23505');
       });
     });
 
@@ -193,9 +229,9 @@ async function verifySql(t, sql, additive) {
     });
 
     await t.test('health diagnostics detect missing duplicate protection and disabled RLS', async () => {
-      await db.exec('drop index public.registrations_email_role_unique');
+      await db.exec('drop index public.registrations_email_role_session_unique');
       assert.equal((await db.query('select public.registration_storage_health() as ok')).rows[0].ok, false);
-      await db.exec(sql);
+      await db.exec(repeatableSql);
       await db.exec('alter table public.registrations disable row level security');
       assert.equal((await db.query('select public.registration_storage_health() as ok')).rows[0].ok, false);
       await db.exec('alter table public.registrations enable row level security');
@@ -203,7 +239,7 @@ async function verifySql(t, sql, additive) {
 
     await t.test('rerunning SQL retains registrations, counters, and all existing legacy entries', async () => {
       const before = await snapshot(db);
-      await db.exec(sql);
+      await db.exec(repeatableSql);
       assert.deepEqual(await snapshot(db), before);
       assert.equal(before.group_signups.length, 1);
       assert.equal(before.facilitator_applications.length, 1);
@@ -221,4 +257,30 @@ test('fresh Supabase schema enforces recruitment privacy and integrity', async (
 
 test('additive migration preserves existing tables and enforces recruitment privacy and integrity', async (t) => {
   await verifySql(t, migration, true);
+});
+
+test('session upgrade preserves registrations from the previous release and their general duplicate protection', async () => {
+  const db = new PGlite();
+  try {
+    await db.exec('create role anon; create role authenticated; create role service_role bypassrls;');
+    await db.exec(originalMigration);
+    await db.query(`insert into public.registrations (role, name, email, meeting_language, locale, privacy_notice_version)
+      values ('reader', 'Existing Reader', 'existing@example.test', 'en', 'en', '2026-10-11')`);
+    await db.query(`insert into public.registrations (role, name, email, meeting_language, locale, privacy_notice_version)
+      values ('facilitator', 'Existing Narrator', 'existing-narrator@example.test', 'en', 'en', '2026-10-11')`);
+    const previous = (await db.query("select * from public.registrations where role = 'reader'")).rows[0];
+    await db.exec(sessionMigration);
+    const upgraded = (await db.query("select * from public.registrations where role = 'reader'")).rows[0];
+    assert.deepEqual(upgraded, { ...previous, group_id: '', session_id: '' });
+    await expectSqlState(() => insertRegistration(db, { email: 'EXISTING@EXAMPLE.TEST' }), '23505');
+    await insertRegistration(db, { email: 'existing@example.test', group_id: 'circle', session_id: 'session' });
+    await insertRegistration(db, { role: 'facilitator', email: 'existing-narrator@example.test', book_title: 'A First Book' });
+    await expectSqlState(() => insertRegistration(db, { role: 'facilitator', email: 'EXISTING-NARRATOR@EXAMPLE.TEST', book_title: ' a first book ' }), '23505');
+    await db.exec(sessionMigration);
+    assert.equal((await db.query('select count(*)::integer as count from public.registrations')).rows[0].count, 4);
+    assert.equal((await db.query('select public.registration_storage_health() as ok')).rows[0].ok, true);
+    // Restoring the old index would break multi-session requests and is detected.
+    await db.exec('create unique index registrations_email_role_unique on public.registrations (id)');
+    assert.equal((await db.query('select public.registration_storage_health() as ok')).rows[0].ok, false);
+  } finally { await db.close(); }
 });

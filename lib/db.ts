@@ -98,7 +98,7 @@ export async function checkPersistenceHealth(): Promise<PersistenceHealth> {
       await checkLocalStorage(path.join(process.cwd(), '.data'));
       return { status: 'ok', storage: 'local' };
     }
-    const { error } = await supabase.from('registrations').select('id,created_at,role,name,email,email_normalized,phone,meeting_language,availability,book_title,book_author,motivation,locale,status,privacy_notice_version', { head: true });
+    const { error } = await supabase.from('registrations').select('id,created_at,role,group_id,session_id,name,email,email_normalized,phone,meeting_language,availability,book_title,book_author,motivation,locale,status,privacy_notice_version', { head: true });
     if (error) return { status: 'error', storage: 'supabase', code: storageCode(error.code) };
     const { data, error: healthError } = await supabase.rpc('registration_storage_health');
     if (healthError || data !== true) return { status: 'error', storage: 'supabase', code: 'RATE_LIMIT_SCHEMA_MISSING' };

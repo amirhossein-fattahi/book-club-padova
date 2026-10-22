@@ -8,7 +8,7 @@ import { checkCaptchaConfiguration, verifyCaptcha } from '@/lib/security';
 
 export type { FormState } from '@/lib/registrations';
 
-/** An interest submission is a request for contact, never a seat reservation. */
+/** Save session join requests, narrator proposals or new-group update requests. */
 export async function recruitmentInterestAction(
   _prev: FormState,
   formData: FormData

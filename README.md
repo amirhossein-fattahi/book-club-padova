@@ -1,22 +1,31 @@
-# Circolo del Libro — forming a book club in Padova
+# Circolo del Libro — book clubs in Padova
 
-A bilingual English/Italian recruitment website for a new book club. The club is
-being formed: there are no confirmed books, readers, facilitators or café partners
-at the starting point. The website invites readers, prospective facilitators and
-venues to express interest; a registration is not a seat reservation or an event
-confirmation.
+A bilingual English/Italian platform for discovering book clubs, choosing a
+scheduled session and requesting to join. Narrators can propose a book for a new
+group. The catalogue contains the real books, narrators and session details that
+the organizer supplies; it does not publish sample events or invented availability.
+
+**22 October revision:** the platform revision is local and unpublished. Add the
+real books and session details, review the preview and apply the new database
+migration before publishing. The existing Vercel website is the earlier release;
+editing this checkout does not update it. A push to `main` deploys automatically.
 
 - Website: [book-club-padova.vercel.app](https://book-club-padova.vercel.app)
 - Repository: [amirhossein-fattahi/book-club-padova](https://github.com/amirhossein-fattahi/book-club-padova)
 - Hosting and database setup: [DEPLOY.md](DEPLOY.md)
-- Current recruitment launch checklist: [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md)
-- Launch review and plan: [REVIEW_AND_LAUNCH_PLAN.md](REVIEW_AND_LAUNCH_PLAN.md)
+- Add books and sessions: [ADD_BOOK_CLUBS.md](ADD_BOOK_CLUBS.md)
+- Publication checklist: [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md)
+- Historical launch review: [REVIEW_AND_LAUNCH_PLAN.md](REVIEW_AND_LAUNCH_PLAN.md)
 
 ## What is included
 
 - English and Italian pages and a language switcher.
-- Interest registration for readers, facilitators and potential venues. Facilitators
-  can suggest their first book; venue interest does not create a partnership.
+- A book-club catalogue with narrator, language, venue, cost and session schedule.
+- Join requests tied to the selected group and session. The same reader can
+  request different sessions without creating duplicates for the same session.
+- Book proposals from prospective narrators, who can propose more than one book.
+  Equivalent title/author proposals from the same email are deduplicated. Readers
+  who have not chosen a session can request updates about new groups.
 - Server validation, duplicate handling, honeypot and a persistent database rate
   limiter. Cloudflare Turnstile can be enabled with a matched pair of keys.
 - Durable storage in Supabase once configured. Public forms remain unavailable
@@ -25,10 +34,11 @@ confirmation.
   replace the organizer's follow-up work.
 - Privacy/contact information and QR assets in `public/qr-code.{svg,png}`.
 
-The first launch goal is recruitment: find 3–4 prospective facilitators and secure
-one confirmed café for a founding meetup. Hold an introductory discussion, choose
-the first book and agree a future reading date; do not promise a full novel read
-within the recruitment week.
+The main visitor journey is browse → choose a session → request to join. The
+organizer confirms attendance personally; submitting a request does not allocate
+a seat automatically. Narrator proposals are reviewed before becoming public
+book clubs. Group listings must include the agreed book, narrator, place and
+future session times before publication.
 
 ## Run locally on Windows
 
@@ -36,7 +46,7 @@ Install Node.js 22 or newer. Open PowerShell in this folder and run:
 
 ```powershell
 npm ci
-Copy-Item .env.example .env.local
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
 npm run dev
 ```
 
@@ -87,38 +97,46 @@ npm audit
 `npm run check:storage` checks the configured Supabase registrations schema and
 rate limiter without creating registrations or printing personal records. It
 loads local environment files through Next's environment loader. A failed check
-must be fixed before public recruitment; successful storage health alone does not
+must be fixed before publication; successful storage health alone does not
 prove a complete form submission.
 
-After deployment, test both languages and one clearly labelled registration using
-an organizer-controlled email, then verify it in Supabase. Test duplicate/error
-states and keyboard/mobile access. See [DEPLOY.md](DEPLOY.md) for launch checks.
+Before publication, test both languages and clearly labelled join/proposal
+submissions using an organizer-controlled email. Verify the selected group and
+session in Supabase, including a duplicate request and a second session for the
+same reader. Test error states and keyboard/mobile access. See
+[DEPLOY.md](DEPLOY.md) for the migration and release checks.
 The GitHub checks workflow runs lint, type checks, tests and a production build.
 
 ## Maintaining registrations
 
-Readers register via `/groups#reader-interest`; facilitators and potential venues
-use `/facilitator`. Open Supabase → Table Editor → `registrations`. One organizer should check this
-table daily, respond individually and maintain contact/status notes privately.
-Facilitator applications need a real conversation and agreed book/date before
-being described as a running group. Only publish venues after explicit agreement.
+Readers choose a club and session through `/groups`; narrator proposals use
+`/facilitator`. Open Supabase → Table Editor → `registrations`. A session join
+request has `group_id` and `session_id`; new-group update requests and narrator
+proposals leave these fields blank. Narrator proposals are distinguished by their
+book title and author, so the same person can propose multiple books. One
+organizer should check this table daily,
+respond individually and maintain contact/status notes privately. A narrator
+proposal does not create a public group automatically. Only publish a venue after
+its owner agrees to the arrangements.
 
-Check storage before sharing an invitation and during recruitment. Supabase Free
-can pause after a week of inactivity and does not include automatic backups; keep
-private exports and follow the site's six-month recruitment retention policy.
+Check storage before sharing the site and during registration. Review the current
+Supabase Free plan's inactivity and backup conditions before publishing; keep
+private exports and follow the site's six-month registration retention policy.
 The organizer reviews records monthly and deletes expired or requested records,
 including copies in exports. This is an organizer task, not an automatic deletion
 job. See
 [Supabase's plan details](https://supabase.com/pricing).
 
 Old `group_signups` and `facilitator_applications` tables are preserved by the
-additive schema update. New recruitment submissions go to `registrations`; inspect
+additive schema updates. New submissions go to `registrations`; inspect
 legacy tables separately if the previous version received real submissions.
 
 ## Content and QR codes
 
-Edit both `messages/en.json` and `messages/it.json` when changing wording. Pages
-live under `app/[locale]`. Confirm event facts before adding them to the site;
+Add the real books and sessions in `data/groups.ts`, following
+[ADD_BOOK_CLUBS.md](ADD_BOOK_CLUBS.md). Edit both `messages/en.json` and
+`messages/it.json` when changing wording. Pages live under `app/[locale]`.
+Confirm event facts before adding them to the site;
 remove an event promptly if it is cancelled. Revisit the privacy page if the
 organizer, data use, processors or retention policy changes.
 
@@ -140,7 +158,7 @@ seven high-severity entries stemming from one `braces` stack-exhaustion advisory
 in the development lint/CSS tool chain
 ([GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm)).
 Build patterns are controlled by this repository; the public forms do not feed
-patterns into these tools. The currently suggested audit fixes either downgrade
+patterns into these tools. The audit fixes suggested at that time either downgrade
 the Next lint configuration or migrate Tailwind to v4. Keep untrusted patterns
 out of the build tools and review a compatible upstream patch when available;
 do not run `npm audit fix --force` as a launch shortcut. Recheck the audit after

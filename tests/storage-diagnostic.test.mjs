@@ -57,6 +57,8 @@ for (const key of ['sb_secret_diagnostic_test_key', 'legacy.diagnostic.jwt']) {
     });
     assert.equal(stdout.includes(key), false);
     assert.deepEqual(requests.map((request) => request.method), ['HEAD', 'GET']);
+    assert.ok(requests[0].url.includes('group_id'));
+    assert.ok(requests[0].url.includes('session_id'));
     for (const request of requests) {
       assert.equal(request.headers.apikey, key);
       assert.equal(request.headers.authorization, key.startsWith('sb_secret_') ? undefined : `Bearer ${key}`);

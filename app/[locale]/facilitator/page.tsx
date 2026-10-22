@@ -23,8 +23,7 @@ export default async function FacilitatorPage({ params }: { params: Promise<{ lo
           <ul className="mt-3 space-y-3">{[t('role1'), t('role2'), t('role3'), t('role4')].map(role => <li key={role} className="flex items-start gap-2 text-ink/80"><span aria-hidden="true" className="text-forest-600">✓</span>{role}</li>)}</ul>
         </div>
       </section>
-      <section className="mt-8 rounded-2xl border border-forest-500/20 bg-forest-500/5 p-6"><h2 className="font-serif text-xl font-bold text-forest-700">{t('helpTitle')}</h2><p className="mt-2 text-sm text-ink/70">{t('helpBody')}</p></section>
-      <section id="facilitator-interest" className="mt-12 scroll-mt-24"><h2 className="mb-3 text-center font-serif text-2xl font-bold text-ink">{t('formTitle')}</h2><p className="mx-auto mb-6 max-w-xl text-center text-sm text-ink/70">{t('formIntro')}</p><FacilitatorForm registrationOpen={open} contactEmail={contact} /></section>
+      <section id="book-proposal" className="mt-12 scroll-mt-24"><h2 className="mb-3 text-center font-serif text-2xl font-bold text-ink">{t('formTitle')}</h2><p className="mx-auto mb-6 max-w-xl text-center text-sm text-ink/70">{t('formIntro')}</p><FacilitatorForm registrationOpen={open} contactEmail={contact} /></section>
     </div>
   );
 }

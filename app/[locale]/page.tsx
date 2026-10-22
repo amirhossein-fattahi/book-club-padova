@@ -22,17 +22,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <h1 className="mt-5 font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">{t('hero.title')}</h1>
             <p className="mt-5 max-w-xl text-lg text-ink/70">{t('hero.subtitle')}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/facilitator" className="inline-flex items-center justify-center rounded-full bg-clay-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-clay-700">{t('hero.facilitatorCta')}</Link>
-              <Link href="/groups#reader-interest" className="inline-flex items-center justify-center rounded-full border border-clay-300 bg-white px-6 py-3 font-semibold text-clay-800 transition-colors hover:bg-clay-50">{t('hero.exploreCta')}</Link>
+              <Link href="/groups" className="inline-flex items-center justify-center rounded-full bg-clay-600 px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-clay-700">{t('hero.exploreCta')}</Link>
+              <Link href="/facilitator" className="inline-flex items-center justify-center rounded-full border border-clay-300 bg-white px-6 py-3 text-center font-semibold text-clay-800 transition-colors hover:bg-clay-50">{t('hero.facilitatorCta')}</Link>
             </div>
-            <div className="mt-9 rounded-2xl border border-clay-200 bg-white/70 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-clay-700">{t('hero.goalTitle')}</p>
-              <dl className="mt-3 grid grid-cols-2 gap-5">
-                <div><dt className="font-serif text-2xl font-bold text-clay-700">3–4</dt><dd className="mt-1 text-sm text-ink/70">{t('hero.facilitatorGoal')}</dd></div>
-                <div><dt className="font-serif text-2xl font-bold text-clay-700">1</dt><dd className="mt-1 text-sm text-ink/70">{t('hero.cafeGoal')}</dd></div>
-              </dl>
-              <p className="mt-3 text-xs text-ink/60">{t('hero.goalNote')}</p>
-            </div>
+            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-clay-200/70 pt-5 text-xs font-medium text-ink/60">
+              {[t('hero.bookLabel'), t('hero.sessionLabel'), t('hero.languageLabel')].map(label => <li key={label} className="flex items-center gap-2"><span aria-hidden="true" className="h-1 w-1 rounded-full bg-clay-500" />{label}</li>)}
+            </ul>
           </div>
           <div className="relative hidden lg:block">
             <HeroReadingScene className="mx-auto w-full max-w-md" />
@@ -58,7 +53,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="rounded-3xl bg-forest-700 px-6 py-10 text-white sm:px-12">
           <h2 className="font-serif text-3xl font-bold">{t('cta.title')}</h2>
           <p className="mt-4 max-w-2xl text-white/85">{t('cta.subtitle')}</p>
-          <p className="mt-4 max-w-2xl text-sm text-white/75">{t('cta.venueNote')}</p>
           <Link href="/facilitator" className="mt-7 inline-flex rounded-full bg-white px-6 py-3 font-semibold text-forest-700 hover:bg-clay-50">{t('cta.button')}</Link>
         </div>
       </section>

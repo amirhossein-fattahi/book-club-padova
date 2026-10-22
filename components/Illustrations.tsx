@@ -195,7 +195,7 @@ export function GroupsBanner({ className = '' }: Props) {
 export function FacilitatorScene({ className = '' }: Props) {
   return (
     <svg viewBox="0 0 440 380" className={className} role="img"
-      aria-label="A facilitator holding an open book, guiding a discussion">
+      aria-label="A narrator holding an open book, guiding a discussion">
       <circle cx="220" cy="190" r="180" fill={C.clay100} />
 
       {/* speech bubble */}
