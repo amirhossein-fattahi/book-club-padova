@@ -8,6 +8,8 @@ the same email does not create another proposal; case and outer spaces are ignor
 The platform can be published before the first books are added. An empty catalogue
 shows the next-selection message and new-group updates form. Add real books when
 ready; a push to `main` triggers Vercel to deploy the updated catalogue.
+The existing production database was upgraded on 4 November 2026; adding books
+does not require another Supabase project or repeating that completed migration.
 
 ## 1. Collect the details
 

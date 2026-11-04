@@ -10,6 +10,22 @@ for adding and announcing the first scheduled groups.
 Organizer: Amirhossein Fattahi, amirhossein.fattahi98@gmail.com. The address remains
 available through Contact and Privacy; it is not repeated in the global footer.
 
+## Live verification — 4 November
+
+The platform is published, and the session-storage migration is applied. The
+public health check returns HTTP 200 with registration open. Both the reader
+updates form and narrator proposal form saved live test submissions. The two
+clearly labelled tests are marked withdrawn and must not count as applicants.
+
+A private local backup was saved outside GitHub before the migration. Every
+original record was compared unchanged afterward: 7 legacy reader records,
+1 legacy narrator application and 3 existing registration records. There are
+now 5 registration records including the two new withdrawn tests. Anonymous and
+ordinary authenticated database clients cannot read the registration table.
+The real book/session catalogue is still empty, so live session-join testing
+will follow when a real group is supplied. Local session-join and duplicate
+tests already pass. Organizer email-alert delivery is not independently verified.
+
 ## Before publishing this revision
 
 1. **Collect the books from your narrators.** Confirm each book's title, author,
@@ -67,8 +83,8 @@ Browser checks covered catalogue filtering, a full group without a join form,
 selecting and saving a specific session, retaining fields after validation errors,
 and an Italian narrator proposal with optional phone/author left blank. The
 tested small-phone pages have no horizontal overflow at 320 × 568. Temporary
-catalogue fixtures were removed afterward. These are local results; the new
-database migration has not been applied to the hosted project.
+catalogue fixtures were removed afterward. These were local results at that
+time; the hosted migration and live checks were completed on 4 November above.
 
 ## Previous release verification
 

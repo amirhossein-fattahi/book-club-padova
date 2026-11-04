@@ -14,6 +14,14 @@ remain empty during that review. Add real books and session details using
 automatically. Apply the session-storage update below before enabling the new
 registration flow.
 
+**Completed on 4 November 2026:** the session migration was applied to the
+existing project after saving a private backup outside the repository. All 11
+pre-upgrade records were compared unchanged afterward. A live reader update and
+a narrator book proposal were saved and then marked withdrawn as labelled tests.
+`/api/health` returns HTTP 200 with `registrationOpen: true`; public database
+clients cannot read the registration table. Organizer-alert delivery remains
+unverified. The upgrade instructions below are retained for future recovery.
+
 **Historical verification, 12 October:** the existing Supabase project was
 resumed and the original migration applied. Both earlier interest forms saved
 correctly. The 7 legacy reader records and 1 facilitator application were

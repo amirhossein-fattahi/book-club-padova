@@ -11,6 +11,12 @@ empty; real books and session details can be added through `data/groups.ts` as
 they are ready. A push to `main` deploys automatically. Session registrations
 require the database update described in `DEPLOY.md`.
 
+**Storage verified on 4 November:** the session-registration update is applied
+to the existing Supabase project. Live reader updates and narrator proposals save
+successfully, and the public health check reports registration open. Existing
+records were backed up privately and compared unchanged after the migration;
+technical test entries are marked withdrawn.
+
 - Website: [book-club-padova.vercel.app](https://book-club-padova.vercel.app)
 - Repository: [amirhossein-fattahi/book-club-padova](https://github.com/amirhossein-fattahi/book-club-padova)
 - Hosting and database setup: [DEPLOY.md](DEPLOY.md)
