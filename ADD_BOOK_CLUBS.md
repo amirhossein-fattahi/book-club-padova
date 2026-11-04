@@ -5,8 +5,9 @@ proposals saved in Supabase do not appear on the website automatically.
 Each narrator can propose several books. Repeating the same title and author from
 the same email does not create another proposal; case and outer spaces are ignored.
 
-The 22 October platform revision stays unpublished while you add the real books.
-Do not push to `main` until you want Vercel to deploy the revision.
+The platform can be published before the first books are added. An empty catalogue
+shows the next-selection message and new-group updates form. Add real books when
+ready; a push to `main` triggers Vercel to deploy the updated catalogue.
 
 ## 1. Collect the details
 

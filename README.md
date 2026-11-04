@@ -5,10 +5,11 @@ scheduled session and requesting to join. Narrators can propose a book for a new
 group. The catalogue contains the real books, narrators and session details that
 the organizer supplies; it does not publish sample events or invented availability.
 
-**22 October revision:** the platform revision is local and unpublished. Add the
-real books and session details, review the preview and apply the new database
-migration before publishing. The existing Vercel website is the earlier release;
-editing this checkout does not update it. A push to `main` deploys automatically.
+**Platform publication:** the organizer requested publication on 4 November 2026
+to review the new design before adding the books. The catalogue is initially
+empty; real books and session details can be added through `data/groups.ts` as
+they are ready. A push to `main` deploys automatically. Session registrations
+require the database update described in `DEPLOY.md`.
 
 - Website: [book-club-padova.vercel.app](https://book-club-padova.vercel.app)
 - Repository: [amirhossein-fattahi/book-club-padova](https://github.com/amirhossein-fattahi/book-club-padova)
@@ -152,7 +153,13 @@ image libraries and Tailwind's selector parser without migrating Tailwind to v4.
 Recheck these overrides during dependency updates and verify the resulting build
 and rendered pages before deployment.
 
-Dependency verification on 12 October 2026: `npm ci` completed and
+Release verification on 4 November 2026 updates Next.js and its matching ESLint
+configuration to 15.5.29, including the current compatible security fixes. See
+[the official release](https://github.com/vercel/next.js/releases/tag/v15.5.29).
+The production audit reports zero known vulnerabilities, and clean-install
+lockfile checks pass with both npm 10 and npm 11.
+
+Historical dependency verification on 12 October 2026: `npm ci` completed and
 `npm audit --omit=dev` reported zero vulnerabilities. The full audit reported
 seven high-severity entries stemming from one `braces` stack-exhaustion advisory
 in the development lint/CSS tool chain

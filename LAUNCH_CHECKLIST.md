@@ -1,9 +1,11 @@
-# Publication checklist — 22 October 2026
+# Publication checklist — 4 November 2026
 
 This revision presents Circolo del Libro as a book-club platform: browse books,
 choose scheduled sessions and request to join, or propose a book as a narrator.
-The revision remains unpublished while the organizer adds the actual books and
-session arrangements. The existing live website is the earlier release.
+The organizer requested publication of this revision before adding the actual
+books and session arrangements, so the new design can be reviewed online. The
+catalogue remains empty until those details are supplied. Keep the steps below
+for adding and announcing the first scheduled groups.
 
 Organizer: Amirhossein Fattahi, amirhossein.fattahi98@gmail.com. The address remains
 available through Contact and Privacy; it is not repeated in the global footer.

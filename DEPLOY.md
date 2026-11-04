@@ -7,10 +7,12 @@ organizer email is configured. A stored join request identifies the selected clu
 and session; the organizer confirms attendance personally. A narrator proposal
 does not automatically create a public group.
 
-**22 October revision — unpublished:** add the real books and session details
-using [ADD_BOOK_CLUBS.md](ADD_BOOK_CLUBS.md), then review the local preview before
-deployment. Do not push to `main` until ready to publish; Vercel deploys it
-automatically. The live website still serves the earlier revision.
+**Platform release:** publication was requested on 4 November 2026 so the
+organizer can review the new design before supplying the books. The catalogue can
+remain empty during that review. Add real books and session details using
+[ADD_BOOK_CLUBS.md](ADD_BOOK_CLUBS.md); Vercel deploys pushes to `main`
+automatically. Apply the session-storage update below before enabling the new
+registration flow.
 
 **Historical verification, 12 October:** the existing Supabase project was
 resumed and the original migration applied. Both earlier interest forms saved
