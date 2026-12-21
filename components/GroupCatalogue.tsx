@@ -19,15 +19,6 @@ export default function GroupCatalogue({ groups }: { groups: BookGroup[] }) {
     (genre === 'all' || group.genre === genre));
   const control = 'mt-2 w-full rounded-xl border border-clay-200 bg-white px-4 py-3 text-ink focus:border-clay-500';
 
-  if (groups.length === 0) return (
-    <div className="mx-auto mt-10 max-w-2xl rounded-2xl border border-clay-200 bg-white p-8 text-center sm:p-10">
-      <span aria-hidden="true" className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-clay-100 text-clay-700"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-6 w-6"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1V5Z" strokeLinejoin="round" /><path d="M12 6v14" /></svg></span>
-      <h2 className="mt-5 font-serif text-2xl font-bold text-ink">{t('empty')}</h2>
-      <p className="mt-3 leading-relaxed text-ink/70">{t('detailsPending')}</p>
-      <a href="#reader-interest" className="mt-6 inline-flex rounded-full bg-clay-600 px-6 py-3 text-sm font-semibold text-white hover:bg-clay-700">{t('formTitle')}</a>
-    </div>
-  );
-
   return (
     <section className="mt-10" aria-label={t('title')}>
       <div className="grid gap-4 rounded-2xl border border-clay-100 bg-white/70 p-5 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
@@ -67,7 +58,7 @@ export default function GroupCatalogue({ groups }: { groups: BookGroup[] }) {
             <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-ink/50">{t('nextSession')}</p>
             <time dateTime={group.sessions[0].startsAt} className="mt-1 text-sm font-medium text-ink">{formatSessionDate(group.sessions[0].startsAt, locale)}</time>
             <p className="mt-2 text-sm text-ink/70">{group.location} · {t('minutes', { count: group.sessions[0].durationMinutes })}</p>
-            <p className="mt-2 text-sm text-ink/60">{group.cost}</p>
+            <p className="mt-2 text-sm text-ink/60">{group.cost} · {t('groupSize', { count: group.totalSeats })}</p>
             <Link href={`/groups/${group.id}`} className="mt-6 inline-flex items-center justify-center rounded-full border border-clay-300 px-5 py-2.5 text-sm font-semibold text-clay-800 transition-colors hover:bg-clay-50">{t('viewGroup')} <span className="ml-2" aria-hidden="true">→</span></Link>
           </div>
         </article>)}

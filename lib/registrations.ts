@@ -4,7 +4,7 @@ import { findJoinableSession } from './catalogue';
 export const REGISTRATION_ROLES = ['reader', 'facilitator', 'cohost', 'outreach', 'venue'] as const;
 export type RegistrationRole = (typeof REGISTRATION_ROLES)[number];
 export type MeetingLanguage = 'it' | 'en' | 'either';
-export const PRIVACY_NOTICE_VERSION = '2026-10-22';
+export const PRIVACY_NOTICE_VERSION = '2026-12-15';
 
 export const FIELD_LIMITS = {
   name: 120, email: 254, phone: 40, role: 20, meetingLanguage: 10,

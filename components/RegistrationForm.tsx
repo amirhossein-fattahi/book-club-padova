@@ -4,6 +4,7 @@ import { useActionState, useEffect, useId, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { recruitmentInterestAction, type FormState } from '@/app/actions';
 import { Link } from '@/i18n/navigation';
+import EmailLink from './EmailLink';
 import TurnstileWidget, { type CaptchaStatus } from './TurnstileWidget';
 import type { BookGroup } from '@/data/groups';
 import { formatSessionDate } from '@/lib/session-date';
@@ -113,11 +114,13 @@ export default function RegistrationForm({ kind, group, registrationOpen = true,
   }
 
   if (!registrationOpen) {
+    const purpose = group ? 'session' : kind === 'reader' ? 'updates' : 'proposal';
     return (
-      <div className="rounded-2xl border border-clay-100 bg-white p-6 sm:p-8">
+      <div className="mt-5 rounded-2xl border border-clay-100 bg-white p-6 sm:p-8">
         <h3 className="font-serif text-xl font-bold text-ink">{t('unavailableTitle')}</h3>
-        <p className="mt-3 text-ink/70">{t('unavailableBody')}</p>
-        {hasContact && <a href={`mailto:${contact}`} className="mt-4 inline-block font-semibold text-clay-800 underline underline-offset-4">{t('contact')}</a>}
+        <p className="mt-3 text-ink/70">{t(`byEmail.${purpose}`)}</p>
+        {hasContact && <EmailLink address={contact} subject={group?.title ?? t(`byEmail.${purpose}Subject`)} />}
+        <Link href="/privacy" className="mt-5 inline-block text-sm underline">{t('privacyLink')}</Link>
       </div>
     );
   }

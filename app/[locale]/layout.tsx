@@ -55,13 +55,13 @@ export default async function LocaleLayout({
   // Enable static rendering for this locale.
   setRequestLocale(locale);
 
-  const messages = await getMessages();
+  const messages = await getMessages({ locale });
   const nav = await getTranslations('Nav');
 
   return (
-    <html lang={locale}>
+    <html lang={locale} translate="no">
       <body className="bg-paper min-h-screen flex flex-col font-sans">
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           <a href="#main" className="sr-only z-50 rounded-lg bg-white p-3 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">{nav('skip')}</a>
           <Navbar />
           <main id="main" tabIndex={-1} className="flex-1">{children}</main>

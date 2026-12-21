@@ -1,4 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import EmailLink from '@/components/EmailLink';
+import { StepMeetCafe } from '@/components/Illustrations';
 import { Link } from '@/i18n/navigation';
 import { getContactEmail } from '@/lib/site';
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -7,11 +9,12 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const t = await getTranslations('Contact');
   const contact = getContactEmail();
   return <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <div className="mb-4"><StepMeetCafe /></div>
     <h1 className="font-serif text-4xl font-bold">{t('title')}</h1>
     <p className="mt-4 text-lg text-ink/70">{t('intro')}</p>
     <div className="mt-8 rounded-2xl border border-clay-100 bg-white p-6 shadow-card">
       <p className="font-semibold">{t('name')}</p>
-      {contact && <a href={'mailto:' + contact} className="mt-4 inline-flex rounded-full bg-clay-600 px-5 py-2.5 font-semibold text-white hover:bg-clay-700">{t('email')}</a>}
+      {contact && <EmailLink address={contact} />}
       <p className="mt-4 text-sm text-ink/70">{t('reply')}</p>
     </div>
     <section className="mt-8"><h2 className="font-serif text-2xl font-bold">{t('statusTitle')}</h2><p className="mt-3 text-ink/70">{t('statusBody')}</p></section>

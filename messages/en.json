@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Circolo del Libro — Book clubs in Padova",
-    "description": "Find your next book club in Padova. Explore books, choose a scheduled session and meet fellow readers, or propose a book as a narrator."
+    "description": "Meet other readers in Padova. Get news about upcoming book clubs or propose a book to discuss."
   },
   "Nav": {
     "brand": "Circolo del Libro",
@@ -12,7 +12,8 @@
     "privacy": "Privacy",
     "toggleLabel": "Language",
     "menu": "Menu",
-    "skip": "Skip to main content"
+    "skip": "Skip to main content",
+    "join": "Join a club"
   },
   "Home": {
     "hero": {
@@ -23,12 +24,14 @@
       "facilitatorCta": "Become a narrator",
       "caption": "Padova · stories shared around a table",
       "bookLabel": "One book at a time",
-      "sessionLabel": "Sessions that fit your week",
-      "languageLabel": "Italian & English"
+      "sessionLabel": "Meet in Padova",
+      "languageLabel": "Italian & English",
+      "pending": "We’re preparing our next book clubs in Padova. Join the waiting list to hear when we announce the books, venues and dates.",
+      "waitlist": "Join the waiting list"
     },
     "how": {
-      "title": "Your next chapter starts here",
-      "subtitle": "From choosing a book to meeting your group, everything begins with a story.",
+      "title": "How it works",
+      "subtitle": "Each group follows a reading plan. Here’s what to expect when a book is announced.",
       "step1": {
         "title": "Find your book",
         "desc": "Browse the reading circles and discover each book, its narrator and the conversation it invites."
@@ -39,22 +42,45 @@
       },
       "step3": {
         "title": "Meet and discuss",
-        "desc": "Follow the reading plan and come along with your ideas. Your narrator guides the conversation and every reader has a voice."
+        "desc": "Read the agreed pages before you meet. The narrator opens with a question. Bring a passage that caught your attention, share an idea or simply listen."
       }
     },
     "cta": {
       "title": "Bring a book to the table.",
       "subtitle": "Have a story you’d love to share? Become a narrator: propose a book, set a reading plan and guide a group through the ideas that make it worth discussing.",
       "button": "Propose a book"
+    },
+    "faq": {
+      "title": "Before your first meeting",
+      "host": {
+        "question": "Who runs the club?",
+        "answer": "Amirhossein Fattahi organizes Circolo del Libro in Padova. Each group has a narrator who chooses the book and guides the discussion."
+      },
+      "first": {
+        "question": "Can I come if I’ve never joined a book club?",
+        "answer": "Yes. Start with the assigned pages and bring a question or a thought. You can listen until you feel ready to speak."
+      },
+      "language": {
+        "question": "Which language will we speak?",
+        "answer": "Each listing says whether the discussion is in Italian, English or both. You can tell us your preference when you join the list."
+      },
+      "cost": {
+        "question": "How much does it cost?",
+        "answer": "Check the cost on the book club page before you request a place. Free meetings are marked as free."
+      },
+      "dates": {
+        "question": "How often will we meet?",
+        "answer": "The schedule depends on the book. Each group lists its dates, meeting length and pages to read for each session."
+      }
     }
   },
   "Groups": {
     "title": "Find your next book club",
     "subtitle": "Explore the books, meet the narrators and choose a session in Padova.",
     "empty": "The next selection is on its way.",
-    "detailsPending": "New book clubs and session dates will appear here. Leave your details below to hear when a group opens.",
-    "formTitle": "Be first to discover new book clubs",
-    "formIntro": "Choose your preferred language and we’ll contact you when new groups are available.",
+    "detailsPending": "No sessions are scheduled yet. We’ll post the book, narrator, meeting language, venue, dates, group size and cost here.",
+    "formTitle": "Join the waiting list",
+    "formIntro": "Choose your preferred language to hear about new groups. You can request a place once dates are announced.",
     "meetingLanguage": "Meeting language",
     "either": "Italian & English",
     "cost": "Cost",
@@ -151,8 +177,7 @@
     "savedTitle": "Request received.",
     "savedBody": "Thank you, {name}. We’ll follow up by email about your request.",
     "duplicateBody": "We already have this request. You can contact us to update your details.",
-    "unavailableTitle": "Please contact us to register.",
-    "unavailableBody": "Online registration is temporarily unavailable. Email us and we’ll help you with your request.",
+    "unavailableTitle": "Send us an email",
     "contact": "Contact Circolo del Libro",
     "captchaLoading": "Loading the anti-spam check…",
     "captchaError": "The anti-spam check could not load. Try again.",
@@ -181,28 +206,35 @@
     "updatesSavedBody": "Thank you, {name}. We’ll contact you about new book clubs in your preferred language.",
     "duplicateJoin": "You’ve already requested this session. Contact us if you’d like to update your request.",
     "duplicateProposal": "We already have this book proposal. Contact us if you’d like to update it.",
-    "duplicateUpdates": "You’re already registered for new-group updates with this email address."
+    "duplicateUpdates": "You’re already registered for new-group updates with this email address.",
+    "byEmail": {
+      "updates": "To join the waiting list, send your name and preferred meeting language. We’ll email you when groups open.",
+      "updatesSubject": "Book club waiting list",
+      "proposal": "Include your name, book title, preferred language and a short idea for the discussion.",
+      "proposalSubject": "Book proposal",
+      "session": "Tell us your name, the book title and the session date. Please wait for confirmation by email."
+    }
   },
   "Privacy": {
     "title": "Your privacy",
     "intro": "This notice explains how Circolo del Libro in Padova uses the details you choose to submit.",
-    "updated": "Updated 22 October 2026 · notice version 2026-10-22",
+    "updated": "Updated 15 December 2026 · notice version 2026-12-15",
     "controllerTitle": "Who is responsible",
     "controllerBody": "Amirhossein Fattahi organizes Circolo del Libro in Padova and is responsible for registration details and book proposals. Contact the organizer for questions about your data.",
     "dataTitle": "What we collect",
-    "dataBody": "Name, email, reader or narrator role, preferred meeting language and the time of registration. If you request to join a session, we also record the selected group and session. Narrator proposals include a book title and any author details you provide. Phone, availability and a message are optional. We record the version of this notice. Please avoid sharing sensitive personal information in free-text fields.",
+    "dataBody": "If you write to us, we receive your email address and what you include in your message. Opening an email link only opens your mail app. When online forms are available, we collect the following details. Name, email, reader or narrator role, preferred meeting language and the time of registration. If you request to join a session, we also record the selected group and session. Narrator proposals include a book title and any author details you provide. Phone, availability and a message are optional. We record the version of this notice. Please avoid sharing sensitive personal information in free-text fields.",
     "purposeTitle": "Why we use it",
     "purposeBody": "To respond to your request, manage requests to join book clubs and sessions, review book proposals and contact you about relevant groups. Our legal basis is the legitimate interest in handling requests that people submit to this club. You can object or ask us to stop contacting you. Registering does not subscribe you to unrelated advertising.",
     "retentionTitle": "How long we keep it",
     "retentionBody": "Registration details and book proposals are kept for up to six months. The organizer reviews the register monthly and deletes details that are no longer needed, or earlier when you request it. If you join an ongoing circle, we will explain any further use before retaining details for that purpose.",
     "securityTitle": "Who can access it",
-    "securityBody": "The organizer and people specifically helping manage registrations can access the private register. Hosting is provided by Vercel and storage by Supabase when connected. Resend may deliver organizer alerts, and Cloudflare Turnstile may verify submissions when enabled. Registration details are not displayed publicly or sent to cafés as a mailing list.",
+    "securityBody": "We use Gmail (Google) for email correspondence. The organizer and people specifically helping manage registrations can access the private register. Hosting is provided by Vercel and storage by Supabase when connected. Resend may deliver organizer alerts, and Cloudflare Turnstile may verify submissions when enabled. Registration details are not displayed publicly or sent to cafés as a mailing list.",
     "transfersTitle": "Service providers",
     "transfersBody": "Some providers may process information outside the European Economic Area. Their published privacy terms describe processing locations and transfer safeguards. We use these services only to operate the website and handle your request.",
     "rightsTitle": "Your choices and rights",
     "rightsBody": "You can request access, correction or deletion, object to processing, or ask for a restriction by emailing the organizer. You can also complain to the Italian data protection authority, Garante per la protezione dei dati personali. Optional fields may be left blank. Withdrawing a request does not affect your ability to contact the club again.",
     "spamTitle": "Anti-spam and website settings",
-    "spamBody": "To limit abuse, we retain temporary keyed hashes of email and, on supported hosting, network address for rate limiting; these are not published. Locale preferences may use a necessary language cookie. The site does not include advertising trackers. If Turnstile is enabled, Cloudflare processes the verification information.",
+    "spamBody": "The NEXT_LOCALE cookie remembers your language for visits without a language in the URL. We do not use advertising trackers. For online forms, we temporarily keep keyed hashes of your email and, where supported, network address to limit repeated submissions. Cloudflare verifies requests when Turnstile is enabled.",
     "contact": "Email the organizer about privacy",
     "providers": "Provider privacy information",
     "authority": "Italian data protection authority"
@@ -215,7 +247,10 @@
     "statusTitle": "A little context helps",
     "statusBody": "Include the book title or group name when you write. For a session request, include the date; for a narrator proposal, tell us the title you would like to discuss.",
     "reply": "We aim to reply within 24 hours. If you have already sent a request, use the same email address when asking to update or remove your details.",
-    "privacy": "Read the privacy notice"
+    "privacy": "Read the privacy notice",
+    "copy": "Copy email",
+    "copied": "Address copied",
+    "manual": "Select the address and copy it manually."
   },
   "Footer": {
     "tagline": "Book clubs and shared conversations in Padova.",
@@ -232,5 +267,10 @@
     "friday": "Friday",
     "saturday": "Saturday",
     "sunday": "Sunday"
+  },
+  "Missing": {
+    "title": "We couldn’t find this page",
+    "body": "The link may be out of date or the group may have finished meeting.",
+    "home": "Back to home"
   }
 }

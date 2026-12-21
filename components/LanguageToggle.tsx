@@ -42,7 +42,7 @@ export default function LanguageToggle() {
             disabled={isPending}
             aria-pressed={active}
             className={[
-              'rounded-full px-3 py-1 text-xs font-semibold tracking-wide transition-colors',
+              'rounded-full px-2 sm:px-3 py-1 text-xs font-semibold tracking-wide transition-colors',
               active
                 ? 'bg-clay-600 text-white shadow-sm'
                 : 'text-clay-700 hover:bg-clay-100'

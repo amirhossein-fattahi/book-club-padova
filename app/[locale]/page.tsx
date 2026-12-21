@@ -1,11 +1,15 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getPublishedGroups } from '@/lib/catalogue';
 import { Link } from '@/i18n/navigation';
 import { HeroReadingScene, StepChooseBook, StepJoinGroup, StepMeetCafe } from '@/components/Illustrations';
+
+export const dynamic = 'force-dynamic';
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('Home');
+  const hasGroups = getPublishedGroups().length > 0;
   const steps = [
     { icon: <StepChooseBook />, title: t('how.step1.title'), desc: t('how.step1.desc') },
     { icon: <StepJoinGroup />, title: t('how.step2.title'), desc: t('how.step2.desc') },
@@ -14,15 +18,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <div>
       <section className="relative overflow-hidden">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:py-16">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-clay-200 bg-white/70 px-3 py-1 text-xs font-semibold text-clay-700">
               <span className="h-1.5 w-1.5 rounded-full bg-forest-500" />{t('hero.badge')}
             </span>
             <h1 className="mt-5 font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">{t('hero.title')}</h1>
-            <p className="mt-5 max-w-xl text-lg text-ink/70">{t('hero.subtitle')}</p>
+            <p className="mt-5 max-w-xl text-lg text-ink/70">{t(hasGroups ? 'hero.subtitle' : 'hero.pending')}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/groups" className="inline-flex items-center justify-center rounded-full bg-clay-600 px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-clay-700">{t('hero.exploreCta')}</Link>
+              <Link href="/groups" className="inline-flex items-center justify-center rounded-full bg-clay-600 px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-clay-700">{t(hasGroups ? 'hero.exploreCta' : 'hero.waitlist')}</Link>
               <Link href="/facilitator" className="inline-flex items-center justify-center rounded-full border border-clay-300 bg-white px-6 py-3 text-center font-semibold text-clay-800 transition-colors hover:bg-clay-50">{t('hero.facilitatorCta')}</Link>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-clay-200/70 pt-5 text-xs font-medium text-ink/60">
@@ -49,7 +53,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-3xl px-4 pt-12 sm:px-6">
+        <h2 className="mb-5 font-serif text-3xl font-bold">{t('faq.title')}</h2>
+        {['host', 'first', 'language', 'cost', 'dates'].map(topic => (
+          <details key={topic} className="border-b border-clay-200">
+            <summary className="cursor-pointer py-4 font-semibold text-clay-800">{t(`faq.${topic}.question`)}</summary>
+            <p className="pb-5 leading-relaxed text-ink/80">{t(`faq.${topic}.answer`)}</p>
+          </details>
+        ))}
+      </section>
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="rounded-3xl bg-forest-700 px-6 py-10 text-white sm:px-12">
           <h2 className="font-serif text-3xl font-bold">{t('cta.title')}</h2>
           <p className="mt-4 max-w-2xl text-white/85">{t('cta.subtitle')}</p>

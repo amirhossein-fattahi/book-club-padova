@@ -11,7 +11,7 @@ export default async function FacilitatorPage({ params }: { params: Promise<{ lo
   const t = await getTranslations('Facilitator');
   const { open, contact } = await getRegistrationAvailability();
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-16">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <header className="grid items-center gap-8 md:grid-cols-2">
         <div><span className="rounded-full bg-clay-100 px-3 py-1 text-xs font-semibold text-clay-700">{t('badge')}</span>
           <h1 className="mt-5 font-serif text-4xl font-bold text-ink">{t('title')}</h1><p className="mt-4 text-lg text-ink/70">{t('subtitle')}</p></div>
@@ -23,7 +23,7 @@ export default async function FacilitatorPage({ params }: { params: Promise<{ lo
           <ul className="mt-3 space-y-3">{[t('role1'), t('role2'), t('role3'), t('role4')].map(role => <li key={role} className="flex items-start gap-2 text-ink/80"><span aria-hidden="true" className="text-forest-600">✓</span>{role}</li>)}</ul>
         </div>
       </section>
-      <section id="book-proposal" className="mt-12 scroll-mt-24"><h2 className="mb-3 text-center font-serif text-2xl font-bold text-ink">{t('formTitle')}</h2><p className="mx-auto mb-6 max-w-xl text-center text-sm text-ink/70">{t('formIntro')}</p><FacilitatorForm registrationOpen={open} contactEmail={contact} /></section>
+      <section id="book-proposal" className="mt-12 scroll-mt-24"><h2 className="mb-3 text-center font-serif text-2xl font-bold text-ink">{t('formTitle')}</h2>{open && <p className="mx-auto mb-6 max-w-xl text-center text-sm text-ink/70">{t('formIntro')}</p>}<FacilitatorForm registrationOpen={open} contactEmail={contact} /></section>
     </div>
   );
 }

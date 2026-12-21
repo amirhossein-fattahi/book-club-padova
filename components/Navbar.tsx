@@ -36,7 +36,6 @@ export default function Navbar() {
 
   const links = [
     { href: '/', label: t('home') },
-    { href: '/groups', label: t('groups') },
     { href: '/facilitator', label: t('facilitator') },
     { href: '/contact', label: t('contact') }
   ] as const;
@@ -46,20 +45,28 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-clay-100 bg-parchment/80 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-1 px-2 py-3 sm:px-6">
         <Link
           href="/"
           className="flex items-center gap-2"
           onClick={() => setOpen(false)}
         >
-          <BookIcon />
-          <span className="font-serif text-lg font-bold text-ink">
+          <span className="hidden sm:block"><BookIcon /></span>
+          <span className="font-serif text-sm sm:text-lg font-bold text-ink">
             {t('brand')}
           </span>
         </Link>
 
+        <Link
+          href="/groups"
+          onClick={() => setOpen(false)}
+          className="order-1 rounded-full bg-clay-600 px-3 py-2 text-sm font-semibold text-white hover:bg-clay-700 md:order-2 md:ml-4 md:px-5"
+        >
+          {t('join')}
+        </Link>
+
         {/* Desktop nav */}
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="order-1 ml-auto hidden items-center gap-1 md:flex">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -80,7 +87,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile controls */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="order-2 flex items-center gap-1 md:hidden">
           <LanguageToggle />
           <button
             type="button"

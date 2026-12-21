@@ -64,7 +64,7 @@ export default async function GroupPage({ params }: Params) {
     <section id="join" className="mt-12 scroll-mt-24">
       <h2 className="font-serif text-2xl font-bold text-ink">{t('joinTitle')}</h2>
       {group.enrollment === 'open' ? <>
-        <p className="mb-6 mt-3 text-sm text-ink/70">{t('joinIntro')}</p>
+        {open && <p className="mb-6 mt-3 text-sm text-ink/70">{t('joinIntro')}</p>}
         <RegistrationForm kind="reader" group={{ ...group, sessions }} registrationOpen={open} contactEmail={contact} />
       </> : <p className="mt-4 rounded-2xl border border-clay-100 bg-white p-6 text-ink/70">{t('closedBody')}</p>}
     </section>
