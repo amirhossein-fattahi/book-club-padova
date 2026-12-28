@@ -24,6 +24,7 @@ export interface BookGroup {
   confirmed: boolean;
   enrollment: 'open' | 'full' | 'closed';
   cover: [string, string];
+  coverImage?: { src: string; width: number; height: number };
   sessions: GroupSession[];
 }
 // Drafts (confirmed: false) are hidden. No sample events are published as real ones.
@@ -44,6 +45,7 @@ export const groups: BookGroup[] = [
     confirmed: true,
     enrollment: 'open',
     cover: ['#356357', '#172f32'],
+    coverImage: { src: '/outlive.jpg', width: 1972, height: 2560 },
     sessions: [
       { id: 'saturdays-2027', startsAt: '2027-01-16T15:30:00+01:00', durationMinutes: 45 }
     ]

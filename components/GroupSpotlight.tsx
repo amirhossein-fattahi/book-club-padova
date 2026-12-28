@@ -11,7 +11,7 @@ export default async function GroupSpotlight({ group }: { group: BookGroup }) {
   return (
     <article className="min-w-0 overflow-hidden rounded-3xl border border-clay-200 bg-white shadow-card">
       <div className="grid grid-cols-[88px_minmax(0,1fr)] items-center gap-5 bg-clay-50 p-5 sm:grid-cols-[124px_minmax(0,1fr)] sm:gap-7 sm:p-7">
-        <BookCover title={group.title} author={group.author} cover={group.cover} className="-rotate-3 shadow-card" />
+        <BookCover title={group.title} author={group.author} cover={group.cover} coverImage={group.coverImage} className="-rotate-3" />
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-forest-700">{t(group.enrollment)}</p>
           <h2 className="mt-2 break-words font-serif text-3xl font-bold sm:text-4xl">{group.title}</h2>

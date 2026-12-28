@@ -1,20 +1,32 @@
+import Image from 'next/image';
+import type { BookGroup } from '@/data/groups';
+
 interface BookCoverProps {
+  coverImage?: BookGroup['coverImage'];
   title: string;
   author: string;
   cover: [string, string];
   className?: string;
 }
 
-/**
- * Renders a CSS-gradient "book cover" so we don't depend on external images
- * or ship broken image links when a published book has no uploaded cover artwork.
- */
+/** Keep the illustrated fallback for listings without cover artwork. */
 export default function BookCover({
+  coverImage,
   title,
   author,
   cover,
   className = ''
 }: BookCoverProps) {
+  if (coverImage) {
+    return (
+      <Image
+        {...coverImage}
+        alt={`${title} — ${author}`}
+        sizes="(max-width: 640px) 160px, 200px"
+        className={`h-auto w-full rounded-sm shadow-md ${className}`}
+      />
+    );
+  }
   const [from, to] = cover;
   return (
     <div

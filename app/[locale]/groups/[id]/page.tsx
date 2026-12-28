@@ -29,7 +29,7 @@ export default async function GroupPage({ params }: Params) {
   return <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:py-14">
     <Link href="/groups" className="text-sm font-semibold text-clay-700 hover:underline">← {t('backToGroups')}</Link>
     <header className="mt-8 grid items-start gap-8 sm:grid-cols-[160px_minmax(0,1fr)] lg:grid-cols-[200px_minmax(0,1fr)]">
-      <BookCover title={group.title} author={group.author} cover={group.cover} className="max-w-[160px] sm:max-w-none" />
+      <BookCover title={group.title} author={group.author} cover={group.cover} coverImage={group.coverImage} className="max-w-[160px] sm:max-w-none" />
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-clay-700">{t(`genres.${group.genre}`)}</p>
         <h1 className="mt-3 break-words font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">{group.title}</h1>

@@ -42,7 +42,7 @@ export default function GroupCatalogue({ groups }: { groups: BookGroup[] }) {
       {visible.length ? <div className="grid gap-6 md:grid-cols-2">
         {visible.map(group => <article key={group.id} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-clay-100 bg-white shadow-card">
           <div className="grid grid-cols-[84px_minmax(0,1fr)] items-start gap-5 p-5 sm:grid-cols-[108px_minmax(0,1fr)] sm:p-6">
-            <BookCover title={group.title} author={group.author} cover={group.cover} />
+            <BookCover title={group.title} author={group.author} cover={group.cover} coverImage={group.coverImage} />
             <div className="min-w-0">
               <span className="text-xs font-semibold uppercase tracking-wider text-clay-700">{t(`genres.${group.genre}`)}</span>
               <h2 className="mt-2 break-words font-serif text-2xl font-bold leading-tight text-ink"><Link href={`/groups/${group.id}`} className="hover:text-clay-700">{group.title}</Link></h2>

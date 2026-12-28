@@ -75,8 +75,10 @@ export const groups: BookGroup[] = [
   Mark a cancellation `withdrawn` to release its place. The organizer confirms
   attendance by email. For separate session requests, omit `weekly` and manage
   capacity manually.
-- `cover` supplies two colors for the illustrated book cover; no image upload is
-  required.
+- Save the cover in `public/` and provide its original pixel dimensions in
+  `coverImage`. For example, Outlive uses `{ src: '/outlive.jpg', width: 1972, height: 2560 }`
+  from [Goodreads](https://www.goodreads.com/book/show/63211112-outlive).
+  The two colors in `cover` provide a fallback for books without artwork.
 
 For groups without weekly signup, add further dates to `sessions`. Use stable, unique group IDs and session IDs. Saved join requests refer
 to them, so do not reuse an old ID for a different book or meeting.
