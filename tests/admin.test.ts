@@ -3,7 +3,25 @@ import test from 'node:test';
 import headers from 'next/headers';
 import nodemailer from 'nodemailer';
 import { requestCode, verifyCode, signOut } from '../lib/admin';
-import { confirmReader, roster } from '../lib/confirm';
+import { confirmReader, message, roster } from '../lib/confirm';
+
+test('calendar button matches the weekly Padova meeting in both email formats', () => {
+  for (const [locale, now, date, closing] of [
+    ['en', '2027-01-01', '20270116', 'offer your place to another reader'],
+    ['it', '2027-03-30', '20270403', 'offrire il tuo posto']
+  ]) {
+    const { text, html } = message(locale, Date.parse(now));
+    const link = text.match(/https:\/\/\S+/)![0];
+    assert.ok(html.includes(link.replaceAll('&', '&amp;')));
+    assert.ok(text.includes(closing) && html.includes(closing));
+    const url = new URL(link);
+    assert.equal(url.hostname, 'calendar.google.com');
+    assert.equal(url.searchParams.get('dates'), date + 'T153000/' + date + 'T161500');
+    assert.equal(url.searchParams.get('ctz'), 'Europe/Rome');
+    assert.equal(url.searchParams.get('recur'), 'RRULE:FREQ=WEEKLY;BYDAY=SA');
+    assert.match(url.searchParams.get('location')!, /Cafe Caffeine, Via Roma, 96/);
+  }
+});
 
 test('private roster, single-use code and concurrent confirmations', async t => {
   Object.assign(process.env, {

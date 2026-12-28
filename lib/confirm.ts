@@ -3,6 +3,8 @@ import nodemailer from 'nodemailer';
 import { groups } from '@/data/groups';
 import { getSupabase } from './db';
 import { isAdmin } from './admin';
+import { getUpcomingSessions } from './catalogue';
+import { escapeHtml } from './security';
 
 export const book = groups.find(group => group.id === 'outlive')!;
 const series = { role: 'reader', group_id: book.id, session_id: 'saturdays-2027' };
@@ -24,15 +26,46 @@ function credentials() {
 
 export function mailReady() { return !!credentials(); }
 
-export function message(locale: string) {
+export function message(locale: string, now = Date.now()) {
   const venue = book.location + ', ' + book.address;
   const italian = locale === 'it';
-  return italian ? {
-    subject: 'Outlive · Il tuo posto è confermato',
-    text: 'Il tuo posto nel gruppo di lettura settimanale di Outlive è confermato. Non occorre iscriversi di nuovo.\n\nOgni sabato dalle 15:30 alle 16:15, a partire dal 16 gennaio 2027. Gli incontri si svolgono in inglese.\n' + venue + '\n\nSe non puoi più partecipare, rispondi a questa email.\nCircolo del Libro'
-  } : {
-    subject: 'Outlive · Your place is confirmed',
-    text: 'Your place in the weekly Outlive reading group is confirmed. No need to sign up again.\n\nSaturdays, 15:30–16:15, starting 16 January 2027. Meetings are in English.\n' + venue + '\n\nIf you can no longer join us, please reply to this email.\nCircolo del Libro'
+  const [session] = getUpcomingSessions(book, now);
+  const start = Date.parse(session.startsAt);
+  const end = start + session.durationMinutes * 60000;
+  const timeZone = 'Europe/Rome';
+  const time = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit' });
+  const day = new Intl.DateTimeFormat(italian ? 'it-IT' : 'en-GB', {
+    timeZone, year: 'numeric', month: 'long', day: 'numeric'
+  }).format(start);
+  const schedule = italian
+    ? `Ogni sabato dalle ${time.format(start)} alle ${time.format(end)}, a partire dal ${day}.`
+    : `Saturdays, ${time.format(start)}–${time.format(end)}, starting ${day}.`;
+  const language = italian ? 'Gli incontri si svolgono in inglese.' : 'Meetings are in English.';
+  const intro = italian
+    ? 'Il tuo posto nel gruppo di lettura settimanale di Outlive è confermato. Non occorre iscriversi di nuovo.'
+    : 'Your place in the weekly Outlive reading group is confirmed. No need to sign up again.';
+  const closing = italian
+    ? 'Se non puoi più partecipare, rispondi a questa email così potremo offrire il tuo posto a un’altra persona.'
+    : 'If you can no longer join us, please reply to this email so we can offer your place to another reader.';
+  const label = italian ? 'Aggiungi a Google Calendar' : 'Add to Google Calendar';
+  // Use local wall time with a named zone so summer meetings stay at 15:30.
+  const date = new Intl.DateTimeFormat('sv-SE', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
+  const stamp = (ms: number) => date.format(ms).replaceAll('-', '') + 'T' + time.format(ms).replace(':', '') + '00';
+  const calendar = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+    action: 'TEMPLATE', text: book.title + ' · Circolo del Libro', location: venue, details: language,
+    dates: stamp(start) + '/' + stamp(end), ctz: timeZone, recur: 'RRULE:FREQ=WEEKLY;BYDAY=SA'
+  });
+  const when = schedule + ' ' + language;
+  return {
+    subject: italian ? 'Outlive · Il tuo posto è confermato' : 'Outlive · Your place is confirmed',
+    text: [intro, when + '\n' + venue, label + '\n' + calendar, closing, 'Circolo del Libro'].join('\n\n'),
+    html: `<div style="font:16px/1.6 Arial,sans-serif;color:#302821;max-width:560px">
+      <p>${escapeHtml(intro)}</p>
+      <p>${escapeHtml(when)}<br>${escapeHtml(venue)}</p>
+      <p><a href="${escapeHtml(calendar)}" style="display:inline-block;padding:10px 20px;background:#285344;color:#fff;border-radius:24px;text-decoration:none;font-weight:bold">${label}</a></p>
+      <p>${escapeHtml(closing)}</p>
+      <p>Circolo del Libro</p>
+    </div>`
   };
 }
 
