@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Circolo del Libro — Book clubs in Padova",
-    "description": "Meet other readers in Padova. Get news about upcoming book clubs or propose a book to discuss."
+    "description": "Join a reading group in Padova. Meet the narrator, see when and where the group meets, or propose a book of your own."
   },
   "Nav": {
     "brand": "Circolo del Libro",
@@ -13,36 +13,37 @@
     "toggleLabel": "Language",
     "menu": "Menu",
     "skip": "Skip to main content",
-    "join": "Join a club"
+    "join": "Join"
   },
   "Home": {
     "hero": {
       "badge": "Books. Conversations. Padova.",
       "title": "A good book. A shared conversation.",
-      "subtitle": "Discover book clubs in Padova, find a story that speaks to you and join a session that fits your week. Read, listen and exchange ideas around the same table.",
+      "subtitle": "Spend a Saturday afternoon in Padova with a book and a small group of readers. Bring a question, share an idea or just listen.",
       "exploreCta": "Explore book clubs",
       "facilitatorCta": "Become a narrator",
       "caption": "Padova · stories shared around a table",
       "bookLabel": "One book at a time",
       "sessionLabel": "Meet in Padova",
-      "languageLabel": "Italian & English",
+      "languageLabel": "Volunteer-led",
       "pending": "We’re preparing our next book clubs in Padova. Join the waiting list to hear when we announce the books, venues and dates.",
-      "waitlist": "Join the waiting list"
+      "waitlist": "Join the waiting list",
+      "bookCta": "Explore {book}"
     },
     "how": {
       "title": "How it works",
-      "subtitle": "Each group follows a reading plan. Here’s what to expect when a book is announced.",
+      "subtitle": "From choosing a group to taking a seat at the table.",
       "step1": {
         "title": "Find your book",
         "desc": "Browse the reading circles and discover each book, its narrator and the conversation it invites."
       },
       "step2": {
-        "title": "Choose a session",
-        "desc": "Check the date, meeting language and venue, then send your request to join. You’ll receive confirmation by email."
+        "title": "Request a place",
+        "desc": "Check the language, time and venue. Sign up once for the weekly group and wait for the organizer to confirm your place by email."
       },
       "step3": {
         "title": "Meet and discuss",
-        "desc": "Read the agreed pages before you meet. The narrator opens with a question. Bring a passage that caught your attention, share an idea or simply listen."
+        "desc": "The narrator opens the discussion with a question. Together you’ll decide what to read before the next meeting."
       }
     },
     "cta": {
@@ -58,32 +59,31 @@
       },
       "first": {
         "question": "Can I come if I’ve never joined a book club?",
-        "answer": "Yes. Start with the assigned pages and bring a question or a thought. You can listen until you feel ready to speak."
+        "answer": "Yes. You can listen until you feel ready to speak. The narrator will explain how the group works."
       },
       "language": {
         "question": "Which language will we speak?",
         "answer": "Each listing says whether the discussion is in Italian, English or both. You can tell us your preference when you join the list."
       },
-      "cost": {
-        "question": "How much does it cost?",
-        "answer": "Check the cost on the book club page before you request a place. Free meetings are marked as free."
-      },
       "dates": {
         "question": "How often will we meet?",
-        "answer": "The schedule depends on the book. Each group lists its dates, meeting length and pages to read for each session."
+        "answer": "Outlive meets every Saturday for 45 minutes. The narrator shares the reading plan during the meetings."
+      },
+      "signup": {
+        "question": "Do I sign up every week?",
+        "answer": "One signup covers the whole weekly group. If you can no longer attend, please contact the organizer so someone else can take your place."
       }
     }
   },
   "Groups": {
     "title": "Find your next book club",
-    "subtitle": "Explore the books, meet the narrators and choose a session in Padova.",
+    "subtitle": "Find your group and request a place. The organizer will confirm by email.",
     "empty": "The next selection is on its way.",
-    "detailsPending": "No sessions are scheduled yet. We’ll post the book, narrator, meeting language, venue, dates, group size and cost here.",
+    "detailsPending": "No meetings are scheduled yet. Join the waiting list to hear when a new group opens.",
     "formTitle": "Join the waiting list",
-    "formIntro": "Choose your preferred language to hear about new groups. You can request a place once dates are announced.",
+    "formIntro": "Prefer a different book or language? We’ll email you about new groups. This list doesn’t reserve a place in a current group.",
     "meetingLanguage": "Meeting language",
     "either": "Italian & English",
-    "cost": "Cost",
     "venue": "Venue",
     "requestNote": "Your place is confirmed by email after your request is reviewed.",
     "search": "Search book clubs",
@@ -96,7 +96,7 @@
     "noResults": "No book clubs match your search. Try another title or change your filters.",
     "resetFilters": "Clear filters",
     "viewGroup": "View book club",
-    "narratedBy": "With {name}",
+    "narratedBy": "Narrator · {name}",
     "nextSession": "Next session",
     "minutes": "{count, plural, one {# minute} other {# minutes}}",
     "groupSize": "Up to {count} readers",
@@ -107,10 +107,9 @@
     "backToGroups": "All book clubs",
     "aboutBook": "About the book club",
     "sessions": "Session dates",
-    "reading": "Reading for this session",
     "joinTitle": "Join this book club",
     "joinIntro": "Choose a session and send your request. We’ll confirm your place by email.",
-    "closedBody": "This group is not accepting new requests. Explore the other book clubs or check back for more sessions.",
+    "closedBody": "This group is no longer accepting requests. Join the waiting list for news about future groups.",
     "languages": {
       "it": "Italian",
       "en": "English",
@@ -123,7 +122,10 @@
       "scifi": "Science fiction",
       "nonfiction": "Non-fiction",
       "poetry": "Poetry"
-    }
+    },
+    "weekly": "Every {time}",
+    "weeklySchedule": "Weekly meetings",
+    "weeklyJoin": "Sign up once for the whole weekly group. Please wait for the organizer to confirm your place by email."
   },
   "Facilitator": {
     "badge": "For the stories you want to share",
@@ -179,32 +181,33 @@
     "duplicateBody": "We already have this request. You can contact us to update your details.",
     "unavailableTitle": "Send us an email",
     "contact": "Contact Circolo del Libro",
-    "captchaLoading": "Loading the anti-spam check…",
-    "captchaError": "The anti-spam check could not load. Try again.",
-    "captchaExpired": "The anti-spam check expired. Please try again.",
+    "captchaLoading": "Checking for spam. You can send your request once verification finishes.",
+    "captchaError": "The anti-spam check hasn’t finished. Retry or use the email option below. Your details are still here.",
+    "captchaExpired": "Verification expired. Try again or email us below.",
     "captchaRetry": "Retry anti-spam check",
     "errors": {
       "invalid": "Please check the highlighted fields. Your details have been kept.",
       "server": "We couldn’t save your request. Your details are still here; please try again or contact us.",
       "captcha": "Please complete a fresh anti-spam check and try again. Your details have been kept.",
       "rateLimit": "Too many attempts. Please wait ten minutes before trying again, or email the organizer.",
-      "configuration": "Online registration is temporarily unavailable. Your request has not been saved; please contact us."
+      "configuration": "Online registration is temporarily unavailable. Your request has not been saved; please contact us.",
+      "full": "The last place has just been taken. Your request was not saved."
     },
     "fieldInvalid": "Please enter a valid value within the stated limit.",
     "session": "Session",
     "chooseSession": "Choose a session",
     "sessionHint": "Select the session you’d like to attend. Your place is confirmed by email.",
-    "joinPurpose": "We use these details to manage your request for this book club and session.",
+    "joinPurpose": "We use your details to respond to your request for this group.",
     "joinRequiredFields": "Name, email and your chosen session are required. Other details are optional.",
     "proposalRequiredFields": "Name, email, meeting language and book title are required. Other details are optional.",
     "submitJoin": "Send join request",
-    "joinedTitle": "Your join request is received.",
-    "joinedBody": "Thank you, {name}. We’ll email you to confirm your place and share the session details.",
-    "proposalSavedTitle": "Your book proposal is received.",
+    "joinedTitle": "Request received",
+    "joinedBody": "Thank you, {name}. The organizer will contact you by email. Your place is confirmed only when you receive that email.",
+    "proposalSavedTitle": "Book proposal received",
     "proposalSavedBody": "Thank you, {name}. We’ll review your proposal and contact you by email about the next steps.",
     "updatesSavedTitle": "You’re on the list.",
     "updatesSavedBody": "Thank you, {name}. We’ll contact you about new book clubs in your preferred language.",
-    "duplicateJoin": "You’ve already requested this session. Contact us if you’d like to update your request.",
+    "duplicateJoin": "We already have your request. Please contact the organizer if you need to change it.",
     "duplicateProposal": "We already have this book proposal. Contact us if you’d like to update it.",
     "duplicateUpdates": "You’re already registered for new-group updates with this email address.",
     "byEmail": {
@@ -212,29 +215,31 @@
       "updatesSubject": "Book club waiting list",
       "proposal": "Include your name, book title, preferred language and a short idea for the discussion.",
       "proposalSubject": "Book proposal",
-      "session": "Tell us your name, the book title and the session date. Please wait for confirmation by email."
-    }
+      "session": "Tell us your name, the book title and the session date. Please wait for confirmation by email.",
+      "weekly": "You can also email your name and the book title to request a place for the whole weekly group. Please wait for confirmation."
+    },
+    "weeklyRequiredFields": "Only your name and email are required."
   },
   "Privacy": {
     "title": "Your privacy",
     "intro": "This notice explains how Circolo del Libro in Padova uses the details you choose to submit.",
-    "updated": "Updated 15 December 2026 · notice version 2026-12-15",
+    "updated": "Updated 28 December 2026 · notice version 2026-12-28",
     "controllerTitle": "Who is responsible",
     "controllerBody": "Amirhossein Fattahi organizes Circolo del Libro in Padova and is responsible for registration details and book proposals. Contact the organizer for questions about your data.",
     "dataTitle": "What we collect",
-    "dataBody": "If you write to us, we receive your email address and what you include in your message. Opening an email link only opens your mail app. When online forms are available, we collect the following details. Name, email, reader or narrator role, preferred meeting language and the time of registration. If you request to join a session, we also record the selected group and session. Narrator proposals include a book title and any author details you provide. Phone, availability and a message are optional. We record the version of this notice. Please avoid sharing sensitive personal information in free-text fields.",
+    "dataBody": "If you write to us, we receive your address and message. Opening an email link only opens your mail app. Our registration and proposal forms record your name, email, role, meeting language, site language, submission time, request status and notice version. Group requests include the book and meeting or weekly series. Proposals include a book title and any author details you provide. Phone, availability and a message are optional. Please avoid sensitive personal information.",
     "purposeTitle": "Why we use it",
     "purposeBody": "To respond to your request, manage requests to join book clubs and sessions, review book proposals and contact you about relevant groups. Our legal basis is the legitimate interest in handling requests that people submit to this club. You can object or ask us to stop contacting you. Registering does not subscribe you to unrelated advertising.",
     "retentionTitle": "How long we keep it",
     "retentionBody": "Registration details and book proposals are kept for up to six months. The organizer reviews the register monthly and deletes details that are no longer needed, or earlier when you request it. If you join an ongoing circle, we will explain any further use before retaining details for that purpose.",
     "securityTitle": "Who can access it",
-    "securityBody": "We use Gmail (Google) for email correspondence. The organizer and people specifically helping manage registrations can access the private register. Hosting is provided by Vercel and storage by Supabase when connected. Resend may deliver organizer alerts, and Cloudflare Turnstile may verify submissions when enabled. Registration details are not displayed publicly or sent to cafés as a mailing list.",
+    "securityBody": "Vercel hosts the website. We store registrations and book proposals in a private Supabase database. Resend sends a copy of each new request to the organizer’s Gmail inbox. We use Gmail (Google) for replies and direct correspondence. The organizer and people helping with registrations can access the register. We do not publish personal details or share lists with cafés. Resend delivers contact messages directly to Gmail without creating a registration.",
     "transfersTitle": "Service providers",
     "transfersBody": "Some providers may process information outside the European Economic Area. Their published privacy terms describe processing locations and transfer safeguards. We use these services only to operate the website and handle your request.",
     "rightsTitle": "Your choices and rights",
     "rightsBody": "You can request access, correction or deletion, object to processing, or ask for a restriction by emailing the organizer. You can also complain to the Italian data protection authority, Garante per la protezione dei dati personali. Optional fields may be left blank. Withdrawing a request does not affect your ability to contact the club again.",
     "spamTitle": "Anti-spam and website settings",
-    "spamBody": "The NEXT_LOCALE cookie remembers your language for visits without a language in the URL. We do not use advertising trackers. For online forms, we temporarily keep keyed hashes of your email and, where supported, network address to limit repeated submissions. Cloudflare verifies requests when Turnstile is enabled.",
+    "spamBody": "Cloudflare Turnstile checks form submissions for spam. To limit repeated attempts we temporarily store keyed hashes of email and network addresses. The NEXT_LOCALE cookie remembers your preferred language. We do not use advertising trackers.",
     "contact": "Email the organizer about privacy",
     "providers": "Provider privacy information",
     "authority": "Italian data protection authority"
@@ -245,12 +250,16 @@
     "name": "Amirhossein Fattahi · Circolo del Libro, Padova",
     "email": "Email Circolo del Libro",
     "statusTitle": "A little context helps",
-    "statusBody": "Include the book title or group name when you write. For a session request, include the date; for a narrator proposal, tell us the title you would like to discuss.",
+    "statusBody": "Include the book title or group name when you write. To leave a group and release your place, email us from the address you used to sign up.",
     "reply": "We aim to reply within 24 hours. If you have already sent a request, use the same email address when asking to update or remove your details.",
     "privacy": "Read the privacy notice",
     "copy": "Copy email",
     "copied": "Address copied",
-    "manual": "Select the address and copy it manually."
+    "manual": "Select the address and copy it manually.",
+    "message": "Your message",
+    "send": "Send message",
+    "sent": "Message sent. We’ll reply by email.",
+    "failed": "Delivery could not be confirmed. Retry or use the email below."
   },
   "Footer": {
     "tagline": "Book clubs and shared conversations in Padova.",

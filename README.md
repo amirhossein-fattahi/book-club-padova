@@ -5,17 +5,13 @@ scheduled session and requesting to join. Narrators can propose a book for a new
 group. The catalogue contains the real books, narrators and session details that
 the organizer supplies; it does not publish sample events or invented availability.
 
-**Platform publication:** the organizer requested publication on 4 November 2026
-to review the new design before adding the books. The catalogue is initially
-empty; real books and session details can be added through `data/groups.ts` as
-they are ready. A push to `main` deploys automatically. Session registrations
-require the database update described in `DEPLOY.md`.
+**Weekly signup, 28 December 2026** — Outlive begins on 16 January 2027 at
+15:30 in Padova. A single request covers the weekly group. Supabase caps
+the group at seven non-withdrawn requests. The organizer confirms by email.
+Edit `data/groups.ts` for future listings. Pushing to `main` deploys the site.
 
-**Storage verified on 4 November:** the session-registration update is applied
-to the existing Supabase project. Live reader updates and narrator proposals save
-successfully, and the public health check reports registration open. Existing
-records were backed up privately and compared unchanged after the migration;
-technical test entries are marked withdrawn.
+Both live interest forms were checked in Supabase and the organizer’s inbox.
+The scheduled registration health check runs three times daily.
 
 - Website: [book-club-padova.vercel.app](https://book-club-padova.vercel.app)
 - Repository: [amirhossein-fattahi/book-club-padova](https://github.com/amirhossein-fattahi/book-club-padova)
@@ -27,9 +23,9 @@ technical test entries are marked withdrawn.
 ## What is included
 
 - English and Italian pages and a language switcher.
-- A book-club catalogue with narrator, language, venue, cost and session schedule.
-- Join requests tied to the selected group and session. The same reader can
-  request different sessions without creating duplicates for the same session.
+- A book-club catalogue with narrator, language, venue and session schedule.
+- Join requests tied to the selected group and session. Weekly groups use a single
+  signup. Other groups can offer separate dates.
 - Book proposals from prospective narrators, who can propose more than one book.
   Equivalent title/author proposals from the same email are deduplicated. Readers
   who have not chosen a session can request updates about new groups.

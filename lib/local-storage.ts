@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { RegistrationStorageError, type Registration } from './registrations';
 
 const writes = new Map<string, Promise<unknown>>();
-type StoredRegistration = Registration & { id: string; created_at: string; status: 'new' };
+type StoredRegistration = Registration & { id: string; created_at: string; status: string };
 
 async function readRows(target: string): Promise<StoredRegistration[]> {
   let text: string;
@@ -24,8 +24,16 @@ export async function checkLocalStorage(directory: string): Promise<void> {
   await readRows(path.join(directory, 'registrations.json'));
 }
 
+function activeCount(rows: StoredRegistration[], group: string) {
+  return rows.filter(row => row.group_id === group && row.status !== 'withdrawn').length;
+}
+
+export async function countLocalRegistrations(directory: string, group: string) {
+  return activeCount(await readRows(path.join(directory, 'registrations.json')), group);
+}
+
 /** Serialized writes + atomic rename prevent lost requests in the dev server. */
-export async function saveLocalRegistration(directory: string, registration: Registration): Promise<'submitted' | 'duplicate'> {
+export async function saveLocalRegistration(directory: string, registration: Registration, capacity?: number): Promise<'submitted' | 'duplicate' | 'full'> {
   const target = path.join(directory, 'registrations.json');
   const previous = writes.get(target) ?? Promise.resolve();
   const operation = previous.catch(() => undefined).then(async () => {
@@ -38,6 +46,7 @@ export async function saveLocalRegistration(directory: string, registration: Reg
       (registration.role !== 'facilitator' ||
         ((row.book_title ?? '').trim().toLowerCase() === registration.book_title.trim().toLowerCase() &&
          (row.book_author ?? '').trim().toLowerCase() === registration.book_author.trim().toLowerCase())))) return 'duplicate' as const;
+    if (capacity && activeCount(rows, registration.group_id) >= capacity) return 'full' as const;
     rows.push({ ...registration, id: randomUUID(), created_at: new Date().toISOString(), status: 'new' });
     const temporary = path.join(directory, `.registrations-${randomUUID()}.tmp`);
     try {

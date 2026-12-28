@@ -5,7 +5,7 @@ import { StepChooseBook } from '@/components/Illustrations';
 export default function NotFound() {
   const t = useTranslations('Missing');
   return (
-    <section className="mx-auto max-w-xl px-5 py-16 text-center">
+    <section className="mx-auto max-w-xl px-5 py-10 text-center">
       <div className="flex items-center justify-center gap-3 font-serif text-4xl text-clay-700">
         <StepChooseBook /> 404
       </div>

@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Circolo del Libro — Gruppi di lettura a Padova",
-    "description": "Incontra altri lettori a Padova. Ricevi aggiornamenti sui prossimi gruppi di lettura o proponi un libro da discutere."
+    "description": "Partecipa a un gruppo di lettura a Padova. Scopri chi guida la conversazione, dove e quando incontrarsi o proponi un libro."
   },
   "Nav": {
     "brand": "Circolo del Libro",
@@ -19,30 +19,31 @@
     "hero": {
       "badge": "Libri. Conversazioni. Padova.",
       "title": "Un bel libro. Una conversazione da condividere.",
-      "subtitle": "Scopri i gruppi di lettura a Padova, trova una storia che ti incuriosisce e scegli un incontro adatto ai tuoi impegni. Leggi, ascolta e scambia idee intorno allo stesso tavolo.",
+      "subtitle": "Passa un pomeriggio di sabato a Padova con un libro e un piccolo gruppo di lettori. Porta una domanda, condividi un pensiero o semplicemente ascolta.",
       "exploreCta": "Esplora i gruppi di lettura",
       "facilitatorCta": "Diventa narratore",
       "caption": "Padova · storie intorno a un tavolo",
       "bookLabel": "Un libro alla volta",
       "sessionLabel": "Incontri a Padova",
-      "languageLabel": "Italiano e inglese",
+      "languageLabel": "A cura di volontari",
       "pending": "Stiamo preparando i prossimi gruppi di lettura a Padova. Iscriviti alla lista d’attesa per sapere quando annunceremo i libri, i luoghi e le date.",
-      "waitlist": "Iscriviti alla lista d’attesa"
+      "waitlist": "Iscriviti alla lista d’attesa",
+      "bookCta": "Scopri {book}"
     },
     "how": {
       "title": "Come funziona",
-      "subtitle": "Ogni gruppo segue un percorso di lettura. Ecco cosa succede quando annunciamo un libro.",
+      "subtitle": "Dalla scelta del gruppo al primo incontro.",
       "step1": {
         "title": "Trova il tuo libro",
         "desc": "Esplora i gruppi di lettura e scopri il libro, il narratore e gli spunti di conversazione."
       },
       "step2": {
-        "title": "Scegli un incontro",
-        "desc": "Controlla data, lingua e sede, poi invia la tua richiesta di partecipazione. Riceverai la conferma via email."
+        "title": "Richiedi un posto",
+        "desc": "Controlla lingua, orario e sede. Iscriviti una sola volta al gruppo settimanale e attendi la conferma via email dell’organizzatore."
       },
       "step3": {
         "title": "Incontriamoci tra le pagine",
-        "desc": "Leggi le pagine concordate prima dell’incontro. Il narratore apre la conversazione con una domanda. Puoi portare un brano che ti ha colpito, dire la tua o semplicemente ascoltare."
+        "desc": "Il narratore apre la conversazione con una domanda. Durante l’incontro scoprirete cosa leggere per la volta successiva."
       }
     },
     "cta": {
@@ -58,32 +59,31 @@
       },
       "first": {
         "question": "Posso venire se è la mia prima volta?",
-        "answer": "Sì. Leggi le pagine indicate e porta una domanda o un pensiero. Puoi anche ascoltare finché non ti va di intervenire."
+        "answer": "Sì. Puoi ascoltare finché non ti va di intervenire. Il narratore spiegherà come funziona il gruppo."
       },
       "language": {
         "question": "In che lingua si parla?",
         "answer": "La scheda di ogni gruppo indica se si parla in italiano, in inglese o in entrambe le lingue. Puoi indicare la tua preferenza quando ti iscrivi alla lista."
       },
-      "cost": {
-        "question": "Quanto costa partecipare?",
-        "answer": "Trovi il costo nella scheda del gruppo prima di richiedere un posto. Gli incontri gratuiti sono indicati come tali."
-      },
       "dates": {
         "question": "Con che frequenza ci si incontra?",
-        "answer": "Il calendario dipende dal libro. Per ogni incontro troverai la data, la durata e le pagine da leggere nella scheda del gruppo."
+        "answer": "Il gruppo di Outlive si incontra ogni sabato per 45 minuti. Il narratore comunica il programma di lettura durante gli incontri."
+      },
+      "signup": {
+        "question": "Devo iscrivermi ogni settimana?",
+        "answer": "Un’unica iscrizione vale per tutti gli incontri settimanali del gruppo. Se non puoi più partecipare, avvisa l’organizzatore per lasciare il posto a un’altra persona."
       }
     }
   },
   "Groups": {
     "title": "Trova il tuo prossimo gruppo di lettura",
-    "subtitle": "Scopri i libri, conosci i narratori e scegli un incontro a Padova.",
+    "subtitle": "Scegli il gruppo e richiedi un posto. L’organizzatore ti invierà la conferma via email.",
     "empty": "La prossima selezione è in arrivo.",
-    "detailsPending": "Non ci sono ancora incontri in calendario. Qui pubblicheremo libro, narratore, lingua, luogo, date, numero di posti e costo.",
+    "detailsPending": "Non ci sono ancora incontri in calendario. Iscriviti alla lista d’attesa per sapere quando aprirà un nuovo gruppo.",
     "formTitle": "Iscriviti alla lista d’attesa",
-    "formIntro": "Scegli la lingua che preferisci per ricevere aggiornamenti sui nuovi gruppi. Potrai richiedere un posto quando pubblicheremo le date.",
+    "formIntro": "Preferisci un altro libro o un’altra lingua? Ti avviseremo via email quando apriranno nuovi gruppi. La lista non riserva un posto nei gruppi attuali.",
     "meetingLanguage": "Lingua dell’incontro",
     "either": "Italiano e inglese",
-    "cost": "Costo",
     "venue": "Sede",
     "requestNote": "La partecipazione è confermata via email dopo la verifica della richiesta.",
     "search": "Cerca gruppi di lettura",
@@ -96,7 +96,7 @@
     "noResults": "Nessun gruppo corrisponde alla ricerca. Prova un altro titolo o modifica i filtri.",
     "resetFilters": "Cancella i filtri",
     "viewGroup": "Scopri il gruppo",
-    "narratedBy": "Con {name}",
+    "narratedBy": "Narratore · {name}",
     "nextSession": "Prossimo incontro",
     "minutes": "{count, plural, one {# minuto} other {# minuti}}",
     "groupSize": "Fino a {count} lettori",
@@ -107,10 +107,9 @@
     "backToGroups": "Tutti i gruppi di lettura",
     "aboutBook": "Il gruppo di lettura",
     "sessions": "Date degli incontri",
-    "reading": "Lettura per questo incontro",
     "joinTitle": "Partecipa al gruppo",
     "joinIntro": "Scegli un incontro e invia la tua richiesta. Confermeremo la partecipazione via email.",
-    "closedBody": "Questo gruppo non accetta nuove richieste. Esplora gli altri gruppi o torna per scoprire i prossimi incontri.",
+    "closedBody": "Questo gruppo non accetta altre richieste. Iscriviti alla lista d’attesa per ricevere notizie sui prossimi gruppi.",
     "languages": {
       "it": "Italiano",
       "en": "Inglese",
@@ -123,7 +122,10 @@
       "scifi": "Fantascienza",
       "nonfiction": "Saggistica",
       "poetry": "Poesia"
-    }
+    },
+    "weekly": "Ogni {time}",
+    "weeklySchedule": "Incontri settimanali",
+    "weeklyJoin": "Iscriviti una sola volta per tutti gli incontri settimanali. Attendi la conferma del posto via email da parte dell’organizzatore."
   },
   "Facilitator": {
     "badge": "Per le storie che vuoi condividere",
@@ -179,32 +181,33 @@
     "duplicateBody": "Abbiamo già ricevuto questa richiesta. Puoi contattarci per aggiornare i tuoi dati.",
     "unavailableTitle": "Scrivici via email",
     "contact": "Contatta Circolo del Libro",
-    "captchaLoading": "Caricamento della verifica antispam…",
-    "captchaError": "Non è stato possibile caricare la verifica antispam. Riprova.",
-    "captchaExpired": "La verifica antispam è scaduta. Riprova.",
+    "captchaLoading": "Verifica antispam in corso. Potrai inviare la richiesta al termine della verifica.",
+    "captchaError": "La verifica antispam non si è conclusa. Riprova o scrivici all’indirizzo qui sotto. I dati inseriti sono ancora nel modulo.",
+    "captchaExpired": "Verifica scaduta. Riprova o scrivici all’indirizzo qui sotto.",
     "captchaRetry": "Riprova la verifica antispam",
     "errors": {
       "invalid": "Controlla i campi evidenziati. I dati inseriti sono stati mantenuti.",
       "server": "Non è stato possibile salvare la richiesta. I dati sono ancora qui: riprova oppure contattaci.",
       "captcha": "Completa una nuova verifica antispam e riprova. I dati sono stati mantenuti.",
       "rateLimit": "Troppi tentativi. Attendi dieci minuti prima di riprovare oppure scrivi all’organizzatore.",
-      "configuration": "La registrazione online non è momentaneamente disponibile. La richiesta non è stata salvata: contattaci."
+      "configuration": "La registrazione online non è momentaneamente disponibile. La richiesta non è stata salvata: contattaci.",
+      "full": "L’ultimo posto è appena stato occupato. La tua richiesta non è stata registrata."
     },
     "fieldInvalid": "Inserisci un valore valido entro il limite indicato.",
     "session": "Incontro",
     "chooseSession": "Scegli un incontro",
     "sessionHint": "Seleziona l’incontro a cui vorresti partecipare. La partecipazione è confermata via email.",
-    "joinPurpose": "Usiamo questi dati per gestire la tua richiesta per questo gruppo e incontro.",
+    "joinPurpose": "Usiamo i tuoi dati per rispondere alla richiesta di partecipazione a questo gruppo.",
     "joinRequiredFields": "Nome, email e incontro scelto sono obbligatori. Gli altri dettagli sono facoltativi.",
     "proposalRequiredFields": "Nome, email, lingua degli incontri e titolo del libro sono obbligatori. Gli altri dettagli sono facoltativi.",
     "submitJoin": "Invia la richiesta di partecipazione",
-    "joinedTitle": "Richiesta di partecipazione ricevuta.",
-    "joinedBody": "Grazie, {name}. Ti scriveremo per confermare la partecipazione e comunicarti i dettagli dell’incontro.",
-    "proposalSavedTitle": "Proposta del libro ricevuta.",
+    "joinedTitle": "Richiesta ricevuta",
+    "joinedBody": "Grazie, {name}. L’organizzatore ti contatterà via email. Il posto è confermato solo quando riceverai la sua email.",
+    "proposalSavedTitle": "Proposta ricevuta",
     "proposalSavedBody": "Grazie, {name}. Esamineremo la tua proposta e ti contatteremo via email per i prossimi passi.",
     "updatesSavedTitle": "Sei nella lista.",
     "updatesSavedBody": "Grazie, {name}. Ti contatteremo sui nuovi gruppi di lettura nella lingua che preferisci.",
-    "duplicateJoin": "Hai già richiesto di partecipare a questo incontro. Contattaci per modificare la richiesta.",
+    "duplicateJoin": "Abbiamo già ricevuto la tua richiesta. Per modificarla, contatta l’organizzatore.",
     "duplicateProposal": "Abbiamo già ricevuto questa proposta del libro. Contattaci per modificarla.",
     "duplicateUpdates": "Questa email è già registrata per ricevere notizie sui nuovi gruppi.",
     "byEmail": {
@@ -212,29 +215,31 @@
       "updatesSubject": "Lista d’attesa dei gruppi di lettura",
       "proposal": "Indica il tuo nome, il titolo del libro, la lingua che preferisci e un’idea per la discussione.",
       "proposalSubject": "Proposta di lettura",
-      "session": "Indicaci il tuo nome, il titolo del libro e la data dell’incontro. Attendi la conferma via email."
-    }
+      "session": "Indicaci il tuo nome, il titolo del libro e la data dell’incontro. Attendi la conferma via email.",
+      "weekly": "Puoi anche richiedere un posto per tutto il gruppo settimanale inviandoci il tuo nome e il titolo del libro via email. Attendi la conferma."
+    },
+    "weeklyRequiredFields": "Sono richiesti solo il nome e l’indirizzo email."
   },
   "Privacy": {
     "title": "La tua privacy",
     "intro": "Questa informativa spiega come Circolo del Libro a Padova usa i dati che scegli di inviare.",
-    "updated": "Aggiornata il 15 dicembre 2026 · versione 2026-12-15",
+    "updated": "Aggiornata il 28 dicembre 2026 · versione 2026-12-28",
     "controllerTitle": "Chi è responsabile",
     "controllerBody": "Amirhossein Fattahi organizza Circolo del Libro a Padova ed è responsabile dei dati di registrazione e delle proposte dei libri. Contatta l’organizzatore per domande sui tuoi dati.",
     "dataTitle": "Quali dati raccogliamo",
-    "dataBody": "Se ci scrivi, riceviamo il tuo indirizzo email e il contenuto del messaggio. Il link email apre solo la tua app di posta. Quando i moduli online sono disponibili, raccogliamo i dati elencati di seguito. Nome, email, ruolo come lettore o narratore, lingua preferita e data della registrazione. Se chiedi di partecipare a un incontro, registriamo anche il gruppo e l’incontro scelti. Le proposte dei narratori includono il titolo del libro e i dati dell’autore che fornisci. Telefono, disponibilità e messaggio sono facoltativi. Registriamo la versione di questa informativa. Evita di condividere dati personali sensibili nei campi di testo libero.",
+    "dataBody": "Se ci scrivi, riceviamo il tuo indirizzo e il messaggio. Il link email apre solo la tua app di posta. I moduli di iscrizione e proposta registrano nome, email, ruolo, lingua degli incontri, lingua del sito, data e ora, stato della richiesta e versione dell’informativa. Per le iscrizioni registriamo anche il libro e l’incontro o il ciclo settimanale. Per le proposte raccogliamo il titolo e gli eventuali dati dell’autore. Telefono, disponibilità e messaggio sono facoltativi. Evita di inserire dati personali sensibili.",
     "purposeTitle": "Perché li usiamo",
     "purposeBody": "Per rispondere alla tua richiesta, gestire le domande di partecipazione a gruppi e incontri, esaminare le proposte dei libri e contattarti sui gruppi pertinenti. La base giuridica è il legittimo interesse a gestire le richieste che le persone inviano al circolo. Puoi opporti o chiederci di non contattarti più. La registrazione non ti iscrive a pubblicità estranee al circolo.",
     "retentionTitle": "Quanto li conserviamo",
     "retentionBody": "Conserviamo i dati di registrazione e le proposte dei libri fino a sei mesi. L’organizzatore controlla il registro ogni mese ed elimina i dati non più necessari, o prima su tua richiesta. Se partecipi a un gruppo continuativo, spiegheremo gli ulteriori usi prima di conservare i dati per quello scopo.",
     "securityTitle": "Chi può accedervi",
-    "securityBody": "Usiamo Gmail (Google) per la corrispondenza via email. L’organizzatore e le persone incaricate di gestire le registrazioni possono accedere al registro privato. Il sito è ospitato da Vercel e i dati sono salvati su Supabase quando collegato. Resend può inviare notifiche all’organizzatore e Cloudflare Turnstile può verificare gli invii, se attivati. I dati non vengono pubblicati né inviati ai caffè come lista di contatti.",
+    "securityBody": "Vercel ospita il sito. Salviamo le iscrizioni e le proposte in un database privato su Supabase. Resend invia una copia di ogni nuova richiesta alla casella Gmail dell’organizzatore. Usiamo Gmail (Google) per le risposte e la corrispondenza diretta. L’organizzatore e le persone incaricate delle iscrizioni possono consultare il registro. Non pubblichiamo i dati personali né condividiamo elenchi con i bar. Resend inoltra i messaggi di contatto a Gmail senza creare un’iscrizione.",
     "transfersTitle": "Fornitori di servizi",
     "transfersBody": "Alcuni fornitori possono trattare informazioni fuori dallo Spazio economico europeo. Le loro informative pubbliche descrivono luoghi di trattamento e garanzie per i trasferimenti. Usiamo questi servizi solo per far funzionare il sito e gestire la tua richiesta.",
     "rightsTitle": "Le tue scelte e i tuoi diritti",
     "rightsBody": "Puoi chiedere accesso, correzione o cancellazione, opporti al trattamento o chiederne la limitazione scrivendo all’organizzatore. Puoi anche presentare un reclamo al Garante per la protezione dei dati personali. I campi facoltativi possono restare vuoti. Ritirare una richiesta non ti impedisce di ricontattare il circolo.",
     "spamTitle": "Antispam e impostazioni del sito",
-    "spamBody": "Il cookie NEXT_LOCALE ricorda la lingua per le visite senza una lingua nell’indirizzo della pagina. Non usiamo traccianti pubblicitari. Per limitare gli invii ripetuti dei moduli conserviamo temporaneamente hash con chiave dell’email e, dove supportato, dell’indirizzo di rete. Cloudflare verifica le richieste quando Turnstile è attivo.",
+    "spamBody": "Cloudflare Turnstile verifica gli invii dei moduli per prevenire lo spam. Per limitare i tentativi ripetuti conserviamo temporaneamente hash con chiave degli indirizzi email e di rete. Il cookie NEXT_LOCALE ricorda la lingua preferita. Non usiamo traccianti pubblicitari.",
     "contact": "Scrivi all’organizzatore per la privacy",
     "providers": "Informative dei fornitori",
     "authority": "Garante per la protezione dei dati personali"
@@ -245,12 +250,16 @@
     "name": "Amirhossein Fattahi · Circolo del Libro, Padova",
     "email": "Scrivi a Circolo del Libro",
     "statusTitle": "Qualche dettaglio per risponderti meglio",
-    "statusBody": "Indica il titolo del libro o il nome del gruppo nel messaggio. Per una richiesta di partecipazione, aggiungi la data dell’incontro; per una proposta come narratore, raccontaci quale libro vorresti presentare.",
+    "statusBody": "Quando ci scrivi, indica il titolo del libro o il nome del gruppo. Per lasciare il gruppo e liberare il tuo posto, scrivici dall’indirizzo usato per l’iscrizione.",
     "reply": "Cerchiamo di rispondere entro 24 ore. Se hai già inviato una richiesta, usa la stessa email per chiedere modifiche o cancellare i tuoi dati.",
     "privacy": "Leggi l’informativa privacy",
     "copy": "Copia indirizzo",
     "copied": "Indirizzo copiato",
-    "manual": "Seleziona l’indirizzo e copialo manualmente."
+    "manual": "Seleziona l’indirizzo e copialo manualmente.",
+    "message": "Il tuo messaggio",
+    "send": "Invia messaggio",
+    "sent": "Messaggio inviato. Ti risponderemo via email.",
+    "failed": "Invio non confermato. Riprova o usa l’indirizzo qui sotto."
   },
   "Footer": {
     "tagline": "Gruppi di lettura e conversazioni a Padova.",

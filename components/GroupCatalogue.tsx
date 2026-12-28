@@ -58,7 +58,7 @@ export default function GroupCatalogue({ groups }: { groups: BookGroup[] }) {
             <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-ink/50">{t('nextSession')}</p>
             <time dateTime={group.sessions[0].startsAt} className="mt-1 text-sm font-medium text-ink">{formatSessionDate(group.sessions[0].startsAt, locale)}</time>
             <p className="mt-2 text-sm text-ink/70">{group.location} · {t('minutes', { count: group.sessions[0].durationMinutes })}</p>
-            <p className="mt-2 text-sm text-ink/60">{group.cost} · {t('groupSize', { count: group.totalSeats })}</p>
+            <p className="mt-2 text-sm text-ink/60">{t('groupSize', { count: group.totalSeats })}</p>
             <Link href={`/groups/${group.id}`} className="mt-6 inline-flex items-center justify-center rounded-full border border-clay-300 px-5 py-2.5 text-sm font-semibold text-clay-800 transition-colors hover:bg-clay-50">{t('viewGroup')} <span className="ml-2" aria-hidden="true">→</span></Link>
           </div>
         </article>)}

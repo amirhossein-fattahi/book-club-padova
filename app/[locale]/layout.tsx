@@ -64,7 +64,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <a href="#main" className="sr-only z-50 rounded-lg bg-white p-3 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">{nav('skip')}</a>
           <Navbar />
-          <main id="main" tabIndex={-1} className="flex-1">{children}</main>
+          <main id="main" tabIndex={-1}>{children}</main>
           <Footer />
         </NextIntlClientProvider>
       </body>

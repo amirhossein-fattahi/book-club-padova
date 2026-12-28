@@ -40,6 +40,7 @@ export default function TurnstileWidget({ resetKey = 0, onTokenChange, onStateCh
 
     const update = (nextStatus: CaptchaStatus, token = '') => {
       if (cancelled) return;
+      if (timer) clearTimeout(timer);
       setStatus(nextStatus);
       onTokenChange?.(token);
       onStateChange?.(nextStatus);
@@ -63,6 +64,9 @@ export default function TurnstileWidget({ resetKey = 0, onTokenChange, onStateCh
         return;
       }
       try {
+        // A loaded script can still leave a blocked challenge iframe waiting forever.
+        // A late successful callback remains valid after we offer a retry.
+        timer = setTimeout(fail, 30000);
         widgetId = window.turnstile.render(holder.current, {
           sitekey: SITE_KEY,
           theme: 'light',
@@ -71,7 +75,7 @@ export default function TurnstileWidget({ resetKey = 0, onTokenChange, onStateCh
           language: locale,
           'response-field': false,
           callback: (token: string) => update('ready', token),
-          'error-callback': () => update('error'),
+          'error-callback': fail,
           'expired-callback': () => update('expired'),
           'timeout-callback': () => update('expired'),
           'refresh-expired': 'auto'
@@ -81,7 +85,7 @@ export default function TurnstileWidget({ resetKey = 0, onTokenChange, onStateCh
       }
     };
     const onLoad = () => {
-      if (script) script.dataset.turnstileStatus = 'ready';
+      if (script) script.dataset.turnstileStatus = window.turnstile ? 'ready' : 'error';
       render();
     };
     const onError = () => {

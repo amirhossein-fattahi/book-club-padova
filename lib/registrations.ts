@@ -4,7 +4,7 @@ import { findJoinableSession } from './catalogue';
 export const REGISTRATION_ROLES = ['reader', 'facilitator', 'cohost', 'outreach', 'venue'] as const;
 export type RegistrationRole = (typeof REGISTRATION_ROLES)[number];
 export type MeetingLanguage = 'it' | 'en' | 'either';
-export const PRIVACY_NOTICE_VERSION = '2026-12-15';
+export const PRIVACY_NOTICE_VERSION = '2026-12-28';
 
 export const FIELD_LIMITS = {
   name: 120, email: 254, phone: 40, role: 20, meetingLanguage: 10,
@@ -14,7 +14,7 @@ export const FIELD_LIMITS = {
 
 export type FormState = {
   status: 'idle' | 'success' | 'error';
-  error?: 'invalid' | 'server' | 'captcha' | 'rateLimit' | 'configuration';
+  error?: 'invalid' | 'server' | 'captcha' | 'rateLimit' | 'configuration' | 'full';
   fields?: Record<string, string>;
   fieldErrors?: Record<string, string>;
   name?: string;
@@ -108,7 +108,7 @@ interface RecruitmentDependencies {
   checkConfiguration: () => string | null;
   verifyCaptcha: (token: string) => Promise<boolean>;
   consumeRateLimit: (email: string) => Promise<boolean>;
-  save: (registration: Registration) => Promise<'submitted' | 'duplicate'>;
+  save: (registration: Registration) => Promise<'submitted' | 'duplicate' | 'full'>;
   notify: (registration: Registration) => Promise<void>;
   reportError?: () => void;
   resolveSession?: typeof findJoinableSession;
@@ -131,6 +131,7 @@ export function createRecruitmentHandler(dependencies: RecruitmentDependencies) 
         return { status: 'error', error: 'rateLimit', fields };
       }
       const outcome = await dependencies.save(registration);
+      if (outcome === 'full') return { status: 'error', error: 'full', fields };
       // Persistence is the source of truth. Alert delivery cannot undo a saved row.
       if (outcome === 'submitted') {
         try { await dependencies.notify(registration); } catch { dependencies.reportError?.(); }

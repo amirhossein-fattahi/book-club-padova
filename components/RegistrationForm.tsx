@@ -113,13 +113,18 @@ export default function RegistrationForm({ kind, group, registrationOpen = true,
     );
   }
 
+  const purpose = group ? 'session' : kind === 'reader' ? 'updates' : 'proposal';
+  const emailOption = hasContact && (
+    <div className="mt-4 rounded-xl bg-clay-50 p-4 text-sm">
+      <p>{t(group?.weekly ? 'byEmail.weekly' : `byEmail.${purpose}`)}</p>
+      <EmailLink address={contact} subject={group?.title ?? t(`byEmail.${purpose}Subject`)} />
+    </div>
+  );
   if (!registrationOpen) {
-    const purpose = group ? 'session' : kind === 'reader' ? 'updates' : 'proposal';
     return (
       <div className="mt-5 rounded-2xl border border-clay-100 bg-white p-6 sm:p-8">
         <h3 className="font-serif text-xl font-bold text-ink">{t('unavailableTitle')}</h3>
-        <p className="mt-3 text-ink/70">{t(`byEmail.${purpose}`)}</p>
-        {hasContact && <EmailLink address={contact} subject={group?.title ?? t(`byEmail.${purpose}Subject`)} />}
+        {emailOption}
         <Link href="/privacy" className="mt-5 inline-block text-sm underline">{t('privacyLink')}</Link>
       </div>
     );
@@ -143,7 +148,7 @@ export default function RegistrationForm({ kind, group, registrationOpen = true,
       {group && <><input type="hidden" name="groupId" value={group.id} /><input type="hidden" name="meetingLanguage" value={group.meetingLanguage} /></>}
       <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <p className="mb-2 text-sm text-ink/70">{t(group ? 'joinPurpose' : 'purpose')}</p>
-      <p className="mb-6 text-xs text-ink/60">{t(group ? 'joinRequiredFields' : kind === 'facilitator' ? 'proposalRequiredFields' : 'requiredFields')}</p>
+      <p className="mb-6 text-xs text-ink/60">{t(group?.weekly ? 'weeklyRequiredFields' : group ? 'joinRequiredFields' : kind === 'facilitator' ? 'proposalRequiredFields' : 'requiredFields')}</p>
 
       <fieldset disabled={pending} className="grid min-w-0 gap-5 sm:grid-cols-2">
         {textField('name', { required: true, maxLength: 120, autoComplete: 'name' })}
@@ -159,7 +164,8 @@ export default function RegistrationForm({ kind, group, registrationOpen = true,
           </select>
           {fieldFeedback('meetingLanguage')}
         </div> : <div className="self-center text-sm text-ink/70"><p className="font-medium text-ink">{group.title}</p><p className="mt-1">{groupT('languages.' + group.meetingLanguage)}</p></div>}
-        {group && <div className="sm:col-span-2">
+        {group?.weekly && <input type="hidden" name="sessionId" value={group.sessions[0].id} />}
+        {group && !group.weekly && <div className="sm:col-span-2">
           <label htmlFor={`${id}-sessionId`} className="mb-1 block text-sm font-medium text-ink/80">{t('session')}</label>
           <select id={`${id}-sessionId`} name="sessionId" required value={values.sessionId} onChange={event => update('sessionId', event.target.value)} aria-invalid={fieldError('sessionId') || undefined} aria-describedby={`${id}-session-hint${fieldError('sessionId') ? ` ${errorId('sessionId')}` : ''}`} className={inputClass}>
             <option value="" disabled>{t('chooseSession')}</option>
@@ -188,9 +194,18 @@ export default function RegistrationForm({ kind, group, registrationOpen = true,
       {state.status === 'error' && (
         <div ref={errorRef} tabIndex={-1} role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-700">{t(`errors.${state.error ?? 'server'}`)}</div>
       )}
-      <button type="submit" disabled={pending || Boolean(SITE_KEY && (captchaStatus !== 'ready' || !captchaToken))} className="mt-6 w-full rounded-full bg-clay-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-clay-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-8">
-        {pending ? t('submitting') : t(group ? 'submitJoin' : kind === 'reader' ? 'submitReader' : 'submitFacilitator')}
-      </button>
+      {state.error === 'full' ? (
+        <Link href="/groups#reader-interest" className="mt-4 inline-block font-semibold text-clay-700 underline">{groupT('formTitle')}</Link>
+      ) : (
+        <>
+          {(captchaStatus === 'error' || captchaStatus === 'expired' ||
+            (state.status === 'error' && state.error !== 'invalid')) && emailOption}
+          {SITE_KEY && hasContact && <noscript><p className="mt-4 break-words">{t('unavailableTitle')} <a className="underline" href={'mailto:' + contact}>{contact}</a></p></noscript>}
+          <button type="submit" disabled={pending || Boolean(SITE_KEY && (captchaStatus !== 'ready' || !captchaToken))} className="mt-6 w-full rounded-full bg-clay-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-clay-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-8">
+            {pending ? t('submitting') : t(group ? 'submitJoin' : kind === 'reader' ? 'submitReader' : 'submitFacilitator')}
+          </button>
+        </>
+      )}
     </form>
   );
 }

@@ -5,7 +5,6 @@ export interface GroupSession {
   /** ISO 8601 including the local UTC offset, e.g. +01:00 in winter in Padova. */
   startsAt: string;
   durationMinutes: number;
-  readingAssignment: string;
 }
 export interface BookGroup {
   id: string;
@@ -15,10 +14,12 @@ export interface BookGroup {
   /** The narrator's public display name. Internal name retained for compatibility. */
   facilitator: string;
   description: string;
+  descriptionIt?: string;
   location: string;
   address: string;
   meetingLanguage: 'it' | 'en' | 'either';
-  cost: string;
+  /** One signup and one stable session ID for the entire weekly series. */
+  weekly?: boolean;
   totalSeats: number;
   confirmed: boolean;
   enrollment: 'open' | 'full' | 'closed';
@@ -26,4 +27,25 @@ export interface BookGroup {
   sessions: GroupSession[];
 }
 // Drafts (confirmed: false) are hidden. No sample events are published as real ones.
-export const groups: BookGroup[] = [];
+export const groups: BookGroup[] = [
+  {
+    id: 'outlive',
+    title: 'Outlive',
+    author: 'Peter Attia',
+    genre: 'nonfiction',
+    facilitator: 'Amir Fattahi',
+    description: 'What would you like to be able to do when you’re eighty? Join Amir for a conversation about the difference between living longer and living well. We’ll compare the ideas in Outlive with our own experiences, one Saturday at a time.',
+    descriptionIt: 'Cosa ti piacerebbe riuscire a fare a ottant’anni? Insieme ad Amir parleremo della differenza tra vivere più a lungo e vivere bene. Sabato dopo sabato, confronteremo le idee di Outlive con le nostre esperienze.',
+    location: 'Cafe Caffeine',
+    address: 'Via Roma, 96, 35122 Padova PD',
+    meetingLanguage: 'en',
+    weekly: true,
+    totalSeats: 7,
+    confirmed: true,
+    enrollment: 'open',
+    cover: ['#356357', '#172f32'],
+    sessions: [
+      { id: 'saturdays-2027', startsAt: '2027-01-16T15:30:00+01:00', durationMinutes: 45 }
+    ]
+  }
+];

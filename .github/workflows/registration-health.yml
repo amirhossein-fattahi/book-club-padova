@@ -1,0 +1,20 @@
+name: Live registration health
+
+on:
+  schedule:
+    - cron: '21 5,13,21 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check that the production site can accept registrations
+        run: |
+          curl --fail --silent --show-error --retry 2 --retry-delay 10 --max-time 30 \
+            https://book-club-padova.vercel.app/api/health \
+            --output health.json
+          jq -e '.status == "ok" and .registrationOpen == true' health.json

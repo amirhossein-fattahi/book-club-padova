@@ -7,12 +7,17 @@ organizer email is configured. A stored join request identifies the selected clu
 and session; the organizer confirms attendance personally. A narrator proposal
 does not automatically create a public group.
 
-**Platform release:** publication was requested on 4 November 2026 so the
-organizer can review the new design before supplying the books. The catalogue can
-remain empty during that review. Add real books and session details using
-[ADD_BOOK_CLUBS.md](ADD_BOOK_CLUBS.md); Vercel deploys pushes to `main`
-automatically. Apply the session-storage update below before enabling the new
-registration flow.
+**Weekly group release, 28 December 2026** — The existing production database
+has the session upgrade and `supabase/migrations/20261228_weekly_signup.sql`.
+For a previous installation, apply the weekly migration after the session
+upgrade. For a fresh installation use `supabase/schema.sql` alone. Vercel
+automatically deploys pushes to `main`.
+
+The Live registration health workflow checks the public health endpoint
+three times daily. Inspect failed runs in GitHub Actions and restore a paused
+database in Supabase before announcing signups. Monitoring cannot guarantee
+uptime. On a Turnstile failure visitors can retry or contact the organizer.
+Never disable server verification to submit a failed challenge.
 
 **Completed on 4 November 2026:** the session migration was applied to the
 existing project after saving a private backup outside the repository. All 11
@@ -190,10 +195,10 @@ Before sharing the deployed website, confirm these operational details:
 - Someone checks the database daily, replies within the published response time
   and keeps application/follow-up notes privately.
 - Public group listings use the real agreed venue, narrator, book, language,
-  future session times and cost. Unconfirmed arrangements remain private drafts.
-- Join requests and narrator proposals are reviewed personally; the site does not
-  automatically allocate seats. Update `enrollment` when capacity is reached or
-  registration closes.
+  future session times and capacity. Unconfirmed arrangements remain private drafts.
+- The organizer reviews requests and proposals. For weekly groups each request
+  counts toward the limit until withdrawn. Confirm attendance by email and
+  close the listing when the series ends.
 - Private exports exist and a failed/paused database is addressed before more
   invitations are shared. Mark labelled test records `withdrawn` after verification
   and exclude them from participant counts; delete them under the retention policy.

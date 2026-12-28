@@ -2,7 +2,7 @@
 
 import { headers } from 'next/headers';
 import { checkPersistenceConfiguration, consumeRegistrationRateLimit, saveRegistration } from '@/lib/db';
-import { notifyNewRegistration } from '@/lib/notify';
+import { notifyNewRegistration, sendContact } from '@/lib/notify';
 import { createRecruitmentHandler, type FormState } from '@/lib/registrations';
 import { checkCaptchaConfiguration, verifyCaptcha } from '@/lib/security';
 
@@ -27,4 +27,15 @@ export async function recruitmentInterestAction(
     reportError: () => console.error('[registrations] Submission failed; check storage health.')
   });
   return handle(formData);
+}
+
+export async function contactAction(form: FormData) {
+  const email = String(form.get('email') ?? '').trim().toLowerCase();
+  const message = String(form.get('message') ?? '').trim();
+  if (form.get('company') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
+      !message || message.length > 1500) return false;
+  const ip = process.env.VERCEL === '1' ? (await headers()).get('x-vercel-forwarded-for')?.split(',')[0]?.trim() : undefined;
+  if (!await verifyCaptcha(String(form.get('cf-turnstile-response') ?? '')) ||
+      !await consumeRegistrationRateLimit(email, ip)) return false;
+  return sendContact(email, message);
 }

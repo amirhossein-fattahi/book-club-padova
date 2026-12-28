@@ -1,4 +1,5 @@
 import { groups, type BookGroup, type GroupSession } from '../data/groups';
+import { nextWeeklyDate } from './session-date';
 export { formatSessionDate } from './session-date';
 
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -19,15 +20,16 @@ export function getUpcomingSessions(group: BookGroup, now = Date.now()): GroupSe
   const counts = new Map<string, number>();
   for (const session of group.sessions) counts.set(session.id, (counts.get(session.id) ?? 0) + 1);
   return group.sessions.filter(session => validId(session.id) && counts.get(session.id) === 1 &&
-    isSessionDate(session.startsAt) && Date.parse(session.startsAt) > now &&
-    Number.isInteger(session.durationMinutes) && session.durationMinutes >= 15 && session.durationMinutes <= 240 &&
-    typeof session.readingAssignment === 'string' && Boolean(session.readingAssignment.trim())
-  ).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+    isSessionDate(session.startsAt) && (group.weekly || Date.parse(session.startsAt) > now) &&
+    Number.isInteger(session.durationMinutes) && session.durationMinutes >= 15 && session.durationMinutes <= 240
+  ).map(session => group.weekly ? { ...session, startsAt: nextWeeklyDate(session.startsAt, now) } : session)
+    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
 }
 
 function isComplete(group: BookGroup): boolean {
   return group.confirmed === true && validId(group.id) &&
-    [group.title, group.author, group.facilitator, group.description, group.location, group.address, group.cost].every(value => typeof value === 'string' && Boolean(value.trim())) &&
+    (!group.weekly || group.sessions.length === 1) &&
+    [group.title, group.author, group.facilitator, group.description, group.location, group.address].every(value => typeof value === 'string' && Boolean(value.trim())) &&
     group.title.length <= 200 && group.author.length <= 160 &&
     GENRES.includes(group.genre) && ['en', 'it', 'either'].includes(group.meetingLanguage) &&
     ['open', 'full', 'closed'].includes(group.enrollment) &&

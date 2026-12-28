@@ -2,7 +2,9 @@ import 'server-only';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import path from 'node:path';
 import { RegistrationStorageError, type Registration } from './registrations';
-import { checkLocalStorage, saveLocalRegistration } from './local-storage';
+import { checkLocalStorage, countLocalRegistrations, saveLocalRegistration } from './local-storage';
+import { findJoinableSession } from './catalogue';
+import type { BookGroup } from '../data/groups';
 import { checkCaptchaConfiguration, rateLimitKey } from './security';
 
 export function checkPersistenceConfiguration(env: Record<string, string | undefined> = process.env): string | null {
@@ -36,6 +38,7 @@ function getSupabase(): SupabaseClient | null {
         }
         return fetch(input, {
           ...init,
+          cache: 'no-store',
           headers,
           signal: init?.signal ? AbortSignal.any([init.signal, AbortSignal.timeout(8000)]) : AbortSignal.timeout(8000)
         });
@@ -46,12 +49,36 @@ function getSupabase(): SupabaseClient | null {
 }
 
 function storageCode(code?: string): string {
-  return ['42P01', '42703', 'PGRST204', 'PGRST205'].includes(code ?? '') ? 'DATABASE_SCHEMA_MISSING' : 'DATABASE_UNREACHABLE';
+  return ['42P01', '42703', 'PGRST202', 'PGRST204', 'PGRST205'].includes(code ?? '') ? 'DATABASE_SCHEMA_MISSING' : 'DATABASE_UNREACHABLE';
 }
 
-export async function saveRegistration(registration: Registration): Promise<'submitted' | 'duplicate'> {
+export async function weeklyGroupFull(group: BookGroup): Promise<boolean> {
+  if (!group.weekly || group.enrollment !== 'open') return false;
   const supabase = getSupabase();
-  if (!supabase) return saveLocalRegistration(path.join(process.cwd(), '.data'), registration);
+  if (!supabase) {
+    return await countLocalRegistrations(path.join(process.cwd(), '.data'), group.id) >= group.totalSeats;
+  }
+  const { count, error } = await supabase.from('registrations').select('id', { count: 'exact', head: true })
+    .eq('group_id', group.id).neq('status', 'withdrawn');
+  if (error || count === null) throw new RegistrationStorageError('DATABASE_UNREACHABLE');
+  return count >= group.totalSeats;
+}
+
+export async function saveRegistration(registration: Registration): Promise<'submitted' | 'duplicate' | 'full'> {
+  const supabase = getSupabase();
+  const selected = registration.group_id ? findJoinableSession(registration.group_id, registration.session_id) : undefined;
+  if (registration.group_id && !selected) throw new RegistrationStorageError('SESSION_UNAVAILABLE');
+  const capacity = selected?.group.weekly ? selected.group.totalSeats : undefined;
+  if (!supabase) return saveLocalRegistration(path.join(process.cwd(), '.data'), registration, capacity);
+  if (capacity) {
+    const { data, error } = await supabase.rpc('register_weekly_reader', {
+      p_registration: registration, p_capacity: capacity
+    });
+    if (error || !['submitted', 'duplicate', 'full'].includes(data)) {
+      throw new RegistrationStorageError(storageCode(error?.code));
+    }
+    return data;
+  }
   const { error } = await supabase.from('registrations').insert({ ...registration, status: 'new' });
   if (error?.code === '23505') return 'duplicate';
   if (error) throw new RegistrationStorageError(storageCode(error.code));

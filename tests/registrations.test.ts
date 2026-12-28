@@ -14,14 +14,26 @@ const now = Date.parse('2026-10-22T12:00:00Z');
 const testGroup: BookGroup = {
   id: 'test-circle', title: 'Test Book', author: 'Test Author', genre: 'classic',
   facilitator: 'Test Narrator', description: 'A test-only circle.', location: 'Test Café',
-  address: 'Test address', meetingLanguage: 'en', cost: 'No fee', totalSeats: 8,
+  address: 'Test address', meetingLanguage: 'en', totalSeats: 8,
   confirmed: true, enrollment: 'open', cover: ['#123456', '#654321'],
   sessions: [
-    { id: 'first-session', startsAt: '2026-11-01T18:00:00+01:00', durationMinutes: 60, readingAssignment: 'Chapters 1–3' },
-    { id: 'second-session', startsAt: '2026-11-08T18:00:00+01:00', durationMinutes: 60, readingAssignment: 'Chapters 4–6' }
+    { id: 'first-session', startsAt: '2026-11-01T18:00:00+01:00', durationMinutes: 60 },
+    { id: 'second-session', startsAt: '2026-11-08T18:00:00+01:00', durationMinutes: 60 }
   ]
 };
 const resolveTestSession: typeof findJoinableSession = (groupId, sessionId) => findJoinableSession(groupId, sessionId, now, [testGroup]);
+
+test('last-place races show the full message and never send a success notification', async () => {
+  let alerts = 0;
+  const submit = createRecruitmentHandler({
+    checkConfiguration: () => null, verifyCaptcha: async () => true, consumeRateLimit: async () => true,
+    save: async () => 'full', notify: async () => { alerts++; }, resolveSession: resolveTestSession
+  });
+  const result = await submit(form({ groupId: 'test-circle', sessionId: 'first-session' }));
+  assert.equal(result.status, 'error');
+  assert.equal(result.error, 'full');
+  assert.equal(alerts, 0);
+});
 
 test('supported roles normalize email and stamp the current notice version', () => {
   for (const role of REGISTRATION_ROLES) {

@@ -3,7 +3,7 @@ import { test, type TestContext } from 'node:test';
 import { checkPersistenceConfiguration, checkPersistenceHealth, consumeRegistrationRateLimit, saveRegistration } from '../lib/db';
 import { notifyNewRegistration } from '../lib/notify';
 import { checkCaptchaConfiguration, escapeHtml, rateLimitKey, verifyCaptcha } from '../lib/security';
-import { PRIVACY_NOTICE_VERSION, type Registration } from '../lib/registrations';
+import { PRIVACY_NOTICE_VERSION, RegistrationStorageError, type Registration } from '../lib/registrations';
 
 const registration: Registration = {
   role: 'reader', group_id: '', session_id: '', name: 'Test Reader', email: 'test@example.invalid', phone: '', meeting_language: 'either',
@@ -77,6 +77,21 @@ test('health reads headers/schema and read-only RPC; returns no registration con
   assert.deepEqual(await checkPersistenceHealth(), { status: 'ok', storage: 'supabase' });
   assert.equal(methods[0], 'HEAD');
   assert.equal(methods.length, 2);
+});
+
+test('weekly signup uses the catalogue capacity and never falls back to uncapped inserts', async t => {
+  setEnvironment(t);
+  let response = json('full');
+  const calls = t.mock.method(globalThis, 'fetch', async (url: string, init?: RequestInit) => {
+    assert.ok(url.endsWith('/rpc/register_weekly_reader'));
+    assert.equal(JSON.parse(init?.body as string).p_capacity, 7);
+    return response;
+  });
+  const weekly = { ...registration, group_id: 'outlive', session_id: 'saturdays-2027' };
+  assert.equal(await saveRegistration(weekly), 'full');
+  response = json({ code: 'PGRST202' }, 404);
+  await assert.rejects(saveRegistration(weekly), RegistrationStorageError);
+  assert.equal(calls.mock.callCount(), 2);
 });
 
 test('new secret API keys use apikey only and legacy JWT keys keep Bearer', async (t) => {

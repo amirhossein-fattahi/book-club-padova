@@ -13,7 +13,8 @@ const { PGlite } = await import(moduleName);
 const schema = await readFile(new URL('../supabase/schema.sql', import.meta.url), 'utf8');
 const originalMigration = await readFile(new URL('../supabase/migrations/20261011_recruitment.sql', import.meta.url), 'utf8');
 const sessionMigration = await readFile(new URL('../supabase/migrations/20261022_group_sessions.sql', import.meta.url), 'utf8');
-const migration = `${originalMigration}\n${sessionMigration}`;
+const weeklyMigration = await readFile(new URL('../supabase/migrations/20261228_weekly_signup.sql', import.meta.url), 'utf8');
+const migration = `${originalMigration}\n${sessionMigration}\n${weeklyMigration}`;
 const legacySchema = schema.slice(0, schema.indexOf('-- Current recruitment storage follows below.'));
 
 const roles = ['anon', 'authenticated', 'service_role'];
@@ -140,6 +141,31 @@ async function verifySql(t, sql, additive) {
         // Book suggestions never change reader update/session duplicate identity.
         await insertRegistration(db, { email: 'reader-updates@example.test', book_title: 'One' });
         await expectSqlState(() => insertRegistration(db, { email: 'reader-updates@example.test', book_title: 'Two' }), '23505');
+      });
+    });
+
+    await t.test('weekly readers share a single limit, including repeat requests and withdrawals', async () => {
+      const request = async (email, capacity = 7) => {
+        const row = { role: 'reader', email, name: 'Test', phone: '', meeting_language: 'en', locale: 'it',
+          book_title: 'Test', book_author: 'Author', group_id: 'weekly', session_id: 'series', privacy_notice_version: 'test' };
+        const result = await db.query('select public.register_weekly_reader($1::jsonb,$2) as outcome', [JSON.stringify(row), capacity]);
+        return result.rows[0].outcome;
+      };
+      for (const role of ['anon', 'authenticated']) {
+        await asRole(db, role, () => expectSqlState(() => request('blocked@example.test'), '42501'));
+      }
+      await asRole(db, 'service_role', async () => {
+        await expectSqlState(() => request('a@example.test', 0), 'P0001');
+        const attempts = await Promise.all(Array.from({ length: 10 }, (_, i) => request(`weekly-${i}@example.test`)));
+        assert.equal(attempts.filter(x => x === 'submitted').length, 7);
+        assert.equal(attempts.filter(x => x === 'full').length, 3);
+        assert.equal(await request('WEEKLY-0@example.test'), 'duplicate');
+        await db.exec("update public.registrations set status = 'withdrawn' where email = 'weekly-0@example.test'");
+        assert.equal(await request('weekly-0@example.test'), 'submitted');
+        assert.equal(await request('another@example.test'), 'full');
+        await db.exec("update public.registrations set status = 'withdrawn' where email = 'weekly-0@example.test'");
+        assert.equal(await request('another@example.test'), 'submitted');
+        assert.equal(await request('weekly-0@example.test'), 'full');
       });
     });
 
