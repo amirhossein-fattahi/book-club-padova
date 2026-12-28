@@ -21,7 +21,7 @@ export function checkPersistenceConfiguration(env: Record<string, string | undef
 }
 
 let cached: { url: string; key: string; client: SupabaseClient } | undefined;
-function getSupabase(): SupabaseClient | null {
+export function getSupabase(): SupabaseClient | null {
   const code = checkPersistenceConfiguration();
   if (code) throw new RegistrationStorageError(code);
   const url = process.env.SUPABASE_URL?.trim();

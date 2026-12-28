@@ -30,6 +30,11 @@ export async function sendContact(email: string, message: string) {
   return deliver('Contact', '<pre>' + escapeHtml(text) + '</pre>', text);
 }
 
+export function sendAdminCode(code: string) {
+  const message = 'Your admin sign-in code is ' + code + '. It expires in 10 minutes. Never share this code.';
+  return deliver('Admin sign-in', '<p>' + message + '</p>', message);
+}
+
 async function deliver(category: string, html: string, text: string) {
   const key = process.env.RESEND_API_KEY?.trim();
   const recipient = process.env.NOTIFY_EMAIL?.trim();
