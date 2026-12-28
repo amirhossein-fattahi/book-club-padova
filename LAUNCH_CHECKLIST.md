@@ -10,8 +10,7 @@ persisted once each in Supabase, and generated separate Resend alerts in Gmail.
 Both are withdrawn. The organizer handles replies and attendance confirmations.
 The Live registration health workflow checks the site three times daily.
 
-Organizer: Amirhossein Fattahi, amirhossein.fattahi98@gmail.com. The address remains
-available through Contact and Privacy; it is not repeated in the global footer.
+The public site uses the Contact form. Keep the organizer inbox server-side.
 
 ## Historical verification — 4 November
 

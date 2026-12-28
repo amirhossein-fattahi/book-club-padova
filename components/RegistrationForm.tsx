@@ -4,19 +4,16 @@ import { useActionState, useEffect, useId, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { recruitmentInterestAction, type FormState } from '@/app/actions';
 import { Link } from '@/i18n/navigation';
-import EmailLink from './EmailLink';
 import TurnstileWidget, { type CaptchaStatus } from './TurnstileWidget';
 import type { BookGroup } from '@/data/groups';
 import { formatSessionDate } from '@/lib/session-date';
 
 const INITIAL: FormState = { status: 'idle' };
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
-const DEFAULT_CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
 
 interface Props {
   kind: 'reader' | 'facilitator';
   registrationOpen?: boolean;
-  contactEmail?: string | null;
   group?: BookGroup;
 }
 
@@ -44,13 +41,11 @@ async function submitInterest(previous: FormState, formData: FormData): Promise<
   }
 }
 
-export default function RegistrationForm({ kind, group, registrationOpen = true, contactEmail = DEFAULT_CONTACT_EMAIL }: Props) {
+export default function RegistrationForm({ kind, group, registrationOpen = true }: Props) {
   const t = useTranslations('Registration');
   const groupT = useTranslations('Groups');
   const locale = useLocale();
   const id = useId();
-  const contact = contactEmail?.trim();
-  const hasContact = contact && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
   const [state, formAction, pending] = useActionState(submitInterest, INITIAL);
   // Controlled values survive React's form reset when an action returns an error.
   const [values, setValues] = useState<Values>(() => ({
@@ -113,18 +108,14 @@ export default function RegistrationForm({ kind, group, registrationOpen = true,
     );
   }
 
-  const purpose = group ? 'session' : kind === 'reader' ? 'updates' : 'proposal';
-  const emailOption = hasContact && (
-    <div className="mt-4 rounded-xl bg-clay-50 p-4 text-sm">
-      <p>{t(group?.weekly ? 'byEmail.weekly' : `byEmail.${purpose}`)}</p>
-      <EmailLink address={contact} subject={group?.title ?? t(`byEmail.${purpose}Subject`)} />
-    </div>
+  const contactOption = (
+    <Link href="/contact" className="mt-4 inline-block font-semibold text-clay-800 underline underline-offset-4">{t('contact')}</Link>
   );
   if (!registrationOpen) {
     return (
       <div className="mt-5 rounded-2xl border border-clay-100 bg-white p-6 sm:p-8">
         <h3 className="font-serif text-xl font-bold text-ink">{t('unavailableTitle')}</h3>
-        {emailOption}
+        {contactOption}
         <Link href="/privacy" className="mt-5 inline-block text-sm underline">{t('privacyLink')}</Link>
       </div>
     );
@@ -135,7 +126,7 @@ export default function RegistrationForm({ kind, group, registrationOpen = true,
       <div ref={successRef} tabIndex={-1} role="status" aria-live="polite" className="rounded-2xl border border-forest-500/20 bg-forest-500/5 p-6 sm:p-8">
         <h3 className="font-serif text-2xl font-bold text-forest-700">{t(group ? 'joinedTitle' : kind === 'facilitator' ? 'proposalSavedTitle' : 'updatesSavedTitle')}</h3>
         <p className="mt-3 text-ink/80">{state.duplicate ? t(group ? 'duplicateJoin' : kind === 'facilitator' ? 'duplicateProposal' : 'duplicateUpdates') : t(group ? 'joinedBody' : kind === 'facilitator' ? 'proposalSavedBody' : 'updatesSavedBody', { name: state.name ?? values.name })}</p>
-        {hasContact && <a href={`mailto:${contact}`} className="mt-4 inline-block font-semibold text-clay-800 underline underline-offset-4">{t('contact')}</a>}
+        {contactOption}
       </div>
     );
   }
@@ -199,8 +190,8 @@ export default function RegistrationForm({ kind, group, registrationOpen = true,
       ) : (
         <>
           {(captchaStatus === 'error' || captchaStatus === 'expired' ||
-            (state.status === 'error' && state.error !== 'invalid')) && emailOption}
-          {SITE_KEY && hasContact && <noscript><p className="mt-4 break-words">{t('unavailableTitle')} <a className="underline" href={'mailto:' + contact}>{contact}</a></p></noscript>}
+            (state.status === 'error' && state.error !== 'invalid')) && contactOption}
+          {SITE_KEY && <noscript>{contactOption}</noscript>}
           <button type="submit" disabled={pending || Boolean(SITE_KEY && (captchaStatus !== 'ready' || !captchaToken))} className="mt-6 w-full rounded-full bg-clay-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-clay-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-8">
             {pending ? t('submitting') : t(group ? 'submitJoin' : kind === 'reader' ? 'submitReader' : 'submitFacilitator')}
           </button>

@@ -1,8 +1,7 @@
 import RegistrationForm from './RegistrationForm';
 
-export default function FacilitatorForm({ registrationOpen = true, contactEmail }: {
+export default function FacilitatorForm({ registrationOpen = true }: {
   registrationOpen?: boolean;
-  contactEmail?: string | null;
 }) {
-  return <RegistrationForm kind="facilitator" registrationOpen={registrationOpen} contactEmail={contactEmail} />;
+  return <RegistrationForm kind="facilitator" registrationOpen={registrationOpen} />;
 }

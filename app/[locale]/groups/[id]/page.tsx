@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function GroupPage({ params }: Params) {
   const { locale, id } = await params;
   setRequestLocale(locale);
-  const [[group], { open, contact }] = await Promise.all([getPublicGroups(id), getRegistrationAvailability()]);
+  const [[group], { open }] = await Promise.all([getPublicGroups(id), getRegistrationAvailability()]);
   if (!group) notFound();
   const { sessions } = group;
   const t = await getTranslations('Groups');
@@ -68,7 +68,7 @@ export default async function GroupPage({ params }: Params) {
       <h2 className="font-serif text-2xl font-bold text-ink">{t(group.enrollment === 'open' ? 'joinTitle' : group.enrollment)}</h2>
       {group.enrollment === 'open' ? <>
         {open && <p className="mb-6 mt-3 text-sm text-ink/70">{t(group.weekly ? 'weeklyJoin' : 'joinIntro')}</p>}
-        <RegistrationForm kind="reader" group={group} registrationOpen={open} contactEmail={contact} />
+        <RegistrationForm kind="reader" group={group} registrationOpen={open} />
       </> : <div className="mt-4 rounded-2xl border border-clay-100 bg-white p-6 text-ink/70">
         <p>{t('closedBody')}</p>
         <Link href="/groups#reader-interest" className="mt-4 inline-block font-semibold text-clay-700 underline">{t('formTitle')}</Link>

@@ -11,7 +11,7 @@ export default async function GroupsPage({ params }: { params: Promise<{ locale:
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('Groups');
-  const [{ open, contact }, published] = await Promise.all([getRegistrationAvailability(), getPublicGroups()]);
+  const [{ open }, published] = await Promise.all([getRegistrationAvailability(), getPublicGroups()]);
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8 pb-10 sm:px-6">
       <header className="mx-auto max-w-2xl text-center">
@@ -24,7 +24,7 @@ export default async function GroupsPage({ params }: { params: Promise<{ locale:
       <section id="reader-interest" className="mx-auto mt-8 max-w-3xl scroll-mt-24">
         <h2 className="text-center font-serif text-2xl font-bold text-ink">{t('formTitle')}</h2>
         {open && <p className="mx-auto mb-6 mt-3 max-w-xl text-center text-sm text-ink/70">{t('formIntro')}</p>}
-        <RegistrationForm kind="reader" registrationOpen={open} contactEmail={contact} />
+        <RegistrationForm kind="reader" registrationOpen={open} />
       </section>
     </div>
   );

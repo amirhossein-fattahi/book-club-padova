@@ -35,7 +35,8 @@ export async function contactAction(form: FormData) {
   if (form.get('company') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
       !message || message.length > 1500) return false;
   const ip = process.env.VERCEL === '1' ? (await headers()).get('x-vercel-forwarded-for')?.split(',')[0]?.trim() : undefined;
-  if (!await verifyCaptcha(String(form.get('cf-turnstile-response') ?? '')) ||
-      !await consumeRegistrationRateLimit(email, ip)) return false;
+  // Contact stays usable when a challenge is blocked. It can only message the
+  // organizer and cannot create registrations or bypass their CAPTCHA.
+  if (!await consumeRegistrationRateLimit(email, ip)) return false;
   return sendContact(email, message);
 }

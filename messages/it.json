@@ -55,7 +55,7 @@
       "title": "Prima del tuo primo incontro",
       "host": {
         "question": "Chi organizza il circolo?",
-        "answer": "Amirhossein Fattahi organizza il Circolo del Libro a Padova. Ogni gruppo ha un narratore che sceglie il libro e guida la conversazione."
+        "answer": "Il Circolo del Libro è organizzato da volontari a Padova. Un narratore guida la conversazione di ogni gruppo."
       },
       "first": {
         "question": "Posso venire se è la mia prima volta?",
@@ -179,17 +179,17 @@
     "savedTitle": "Richiesta ricevuta.",
     "savedBody": "Grazie, {name}. Ti risponderemo via email in merito alla tua richiesta.",
     "duplicateBody": "Abbiamo già ricevuto questa richiesta. Puoi contattarci per aggiornare i tuoi dati.",
-    "unavailableTitle": "Scrivici via email",
+    "unavailableTitle": "Usa il modulo di contatto per partecipare o proporre un libro.",
     "contact": "Contatta Circolo del Libro",
     "captchaLoading": "Verifica antispam in corso. Potrai inviare la richiesta al termine della verifica.",
-    "captchaError": "La verifica antispam non si è conclusa. Riprova o scrivici all’indirizzo qui sotto. I dati inseriti sono ancora nel modulo.",
-    "captchaExpired": "Verifica scaduta. Riprova o scrivici all’indirizzo qui sotto.",
+    "captchaError": "Verifica antispam non completata. Riprova o usa il modulo di contatto. I dati inseriti sono ancora qui.",
+    "captchaExpired": "Verifica scaduta. Riprova o usa il modulo di contatto.",
     "captchaRetry": "Riprova la verifica antispam",
     "errors": {
       "invalid": "Controlla i campi evidenziati. I dati inseriti sono stati mantenuti.",
       "server": "Non è stato possibile salvare la richiesta. I dati sono ancora qui: riprova oppure contattaci.",
       "captcha": "Completa una nuova verifica antispam e riprova. I dati sono stati mantenuti.",
-      "rateLimit": "Troppi tentativi. Attendi dieci minuti prima di riprovare oppure scrivi all’organizzatore.",
+      "rateLimit": "Troppi tentativi. Riprova tra dieci minuti.",
       "configuration": "La registrazione online non è momentaneamente disponibile. La richiesta non è stata salvata: contattaci.",
       "full": "L’ultimo posto è appena stato occupato. La tua richiesta non è stata registrata."
     },
@@ -210,14 +210,6 @@
     "duplicateJoin": "Abbiamo già ricevuto la tua richiesta. Per modificarla, contatta l’organizzatore.",
     "duplicateProposal": "Abbiamo già ricevuto questa proposta del libro. Contattaci per modificarla.",
     "duplicateUpdates": "Questa email è già registrata per ricevere notizie sui nuovi gruppi.",
-    "byEmail": {
-      "updates": "Per iscriverti alla lista d’attesa, inviaci il tuo nome e la lingua che preferisci. Ti scriveremo quando apriranno le iscrizioni.",
-      "updatesSubject": "Lista d’attesa dei gruppi di lettura",
-      "proposal": "Indica il tuo nome, il titolo del libro, la lingua che preferisci e un’idea per la discussione.",
-      "proposalSubject": "Proposta di lettura",
-      "session": "Indicaci il tuo nome, il titolo del libro e la data dell’incontro. Attendi la conferma via email.",
-      "weekly": "Puoi anche richiedere un posto per tutto il gruppo settimanale inviandoci il tuo nome e il titolo del libro via email. Attendi la conferma."
-    },
     "weeklyRequiredFields": "Sono richiesti solo il nome e l’indirizzo email."
   },
   "Privacy": {
@@ -225,9 +217,9 @@
     "intro": "Questa informativa spiega come Circolo del Libro a Padova usa i dati che scegli di inviare.",
     "updated": "Aggiornata il 28 dicembre 2026 · versione 2026-12-28",
     "controllerTitle": "Chi è responsabile",
-    "controllerBody": "Amirhossein Fattahi organizza Circolo del Libro a Padova ed è responsabile dei dati di registrazione e delle proposte dei libri. Contatta l’organizzatore per domande sui tuoi dati.",
+    "controllerBody": "Per domande su come il Circolo del Libro di Padova tratta i tuoi dati, contatta l’organizzatore tramite il modulo di contatto.",
     "dataTitle": "Quali dati raccogliamo",
-    "dataBody": "Se ci scrivi, riceviamo il tuo indirizzo e il messaggio. Il link email apre solo la tua app di posta. I moduli di iscrizione e proposta registrano nome, email, ruolo, lingua degli incontri, lingua del sito, data e ora, stato della richiesta e versione dell’informativa. Per le iscrizioni registriamo anche il libro e l’incontro o il ciclo settimanale. Per le proposte raccogliamo il titolo e gli eventuali dati dell’autore. Telefono, disponibilità e messaggio sono facoltativi. Evita di inserire dati personali sensibili.",
+    "dataBody": "Se ci scrivi, riceviamo il tuo indirizzo e il messaggio. I moduli di iscrizione e proposta registrano nome, email, ruolo, lingua degli incontri, lingua del sito, data e ora, stato della richiesta e versione dell’informativa. Per le iscrizioni registriamo anche il libro e l’incontro o il ciclo settimanale. Per le proposte raccogliamo il titolo e gli eventuali dati dell’autore. Telefono, disponibilità e messaggio sono facoltativi. Evita di inserire dati personali sensibili.",
     "purposeTitle": "Perché li usiamo",
     "purposeBody": "Per rispondere alla tua richiesta, gestire le domande di partecipazione a gruppi e incontri, esaminare le proposte dei libri e contattarti sui gruppi pertinenti. La base giuridica è il legittimo interesse a gestire le richieste che le persone inviano al circolo. Puoi opporti o chiederci di non contattarti più. La registrazione non ti iscrive a pubblicità estranee al circolo.",
     "retentionTitle": "Quanto li conserviamo",
@@ -237,29 +229,24 @@
     "transfersTitle": "Fornitori di servizi",
     "transfersBody": "Alcuni fornitori possono trattare informazioni fuori dallo Spazio economico europeo. Le loro informative pubbliche descrivono luoghi di trattamento e garanzie per i trasferimenti. Usiamo questi servizi solo per far funzionare il sito e gestire la tua richiesta.",
     "rightsTitle": "Le tue scelte e i tuoi diritti",
-    "rightsBody": "Puoi chiedere accesso, correzione o cancellazione, opporti al trattamento o chiederne la limitazione scrivendo all’organizzatore. Puoi anche presentare un reclamo al Garante per la protezione dei dati personali. I campi facoltativi possono restare vuoti. Ritirare una richiesta non ti impedisce di ricontattare il circolo.",
+    "rightsBody": "Puoi chiedere accesso, correzione o cancellazione, opporti al trattamento o chiederne la limitazione tramite il modulo di contatto. Puoi anche presentare un reclamo al Garante per la protezione dei dati personali. I campi facoltativi possono restare vuoti. Ritirare una richiesta non ti impedisce di ricontattare il circolo.",
     "spamTitle": "Antispam e impostazioni del sito",
-    "spamBody": "Cloudflare Turnstile verifica gli invii dei moduli per prevenire lo spam. Per limitare i tentativi ripetuti conserviamo temporaneamente hash con chiave degli indirizzi email e di rete. Il cookie NEXT_LOCALE ricorda la lingua preferita. Non usiamo traccianti pubblicitari.",
-    "contact": "Scrivi all’organizzatore per la privacy",
+    "spamBody": "Cloudflare Turnstile verifica le iscrizioni e le proposte per prevenire lo spam. Per limitare i tentativi ripetuti conserviamo temporaneamente hash con chiave degli indirizzi email e di rete. Il cookie NEXT_LOCALE ricorda la lingua preferita. Non usiamo traccianti pubblicitari.",
+    "contact": "Contatta l’organizzatore",
     "providers": "Informative dei fornitori",
     "authority": "Garante per la protezione dei dati personali"
   },
   "Contact": {
     "title": "Parliamo di libri.",
     "intro": "Hai domande su un gruppo, un incontro o la tua proposta? Contatta Circolo del Libro.",
-    "name": "Amirhossein Fattahi · Circolo del Libro, Padova",
-    "email": "Scrivi a Circolo del Libro",
     "statusTitle": "Qualche dettaglio per risponderti meglio",
-    "statusBody": "Quando ci scrivi, indica il titolo del libro o il nome del gruppo. Per lasciare il gruppo e liberare il tuo posto, scrivici dall’indirizzo usato per l’iscrizione.",
+    "statusBody": "Se pertinente, indica il titolo del libro. Per lasciare un gruppo, usa lo stesso indirizzo email dell’iscrizione.",
     "reply": "Cerchiamo di rispondere entro 24 ore. Se hai già inviato una richiesta, usa la stessa email per chiedere modifiche o cancellare i tuoi dati.",
     "privacy": "Leggi l’informativa privacy",
-    "copy": "Copia indirizzo",
-    "copied": "Indirizzo copiato",
-    "manual": "Seleziona l’indirizzo e copialo manualmente.",
     "message": "Il tuo messaggio",
     "send": "Invia messaggio",
     "sent": "Messaggio inviato. Ti risponderemo via email.",
-    "failed": "Invio non confermato. Riprova o usa l’indirizzo qui sotto."
+    "failed": "Invio non confermato. Controlla i dati e riprova più tardi."
   },
   "Footer": {
     "tagline": "Gruppi di lettura e conversazioni a Padova.",

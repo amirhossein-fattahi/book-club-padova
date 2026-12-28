@@ -55,7 +55,7 @@
       "title": "Before your first meeting",
       "host": {
         "question": "Who runs the club?",
-        "answer": "Amirhossein Fattahi organizes Circolo del Libro in Padova. Each group has a narrator who chooses the book and guides the discussion."
+        "answer": "Circolo del Libro is organized by volunteers in Padova. A narrator leads each group’s discussion."
       },
       "first": {
         "question": "Can I come if I’ve never joined a book club?",
@@ -179,17 +179,17 @@
     "savedTitle": "Request received.",
     "savedBody": "Thank you, {name}. We’ll follow up by email about your request.",
     "duplicateBody": "We already have this request. You can contact us to update your details.",
-    "unavailableTitle": "Send us an email",
+    "unavailableTitle": "Use the contact form to request a place or propose a book.",
     "contact": "Contact Circolo del Libro",
     "captchaLoading": "Checking for spam. You can send your request once verification finishes.",
-    "captchaError": "The anti-spam check hasn’t finished. Retry or use the email option below. Your details are still here.",
-    "captchaExpired": "Verification expired. Try again or email us below.",
+    "captchaError": "The anti-spam check hasn’t finished. Retry or use the contact form below. Your details are still here.",
+    "captchaExpired": "Verification expired. Try again or use the contact form.",
     "captchaRetry": "Retry anti-spam check",
     "errors": {
       "invalid": "Please check the highlighted fields. Your details have been kept.",
       "server": "We couldn’t save your request. Your details are still here; please try again or contact us.",
       "captcha": "Please complete a fresh anti-spam check and try again. Your details have been kept.",
-      "rateLimit": "Too many attempts. Please wait ten minutes before trying again, or email the organizer.",
+      "rateLimit": "Too many attempts. Try again in ten minutes.",
       "configuration": "Online registration is temporarily unavailable. Your request has not been saved; please contact us.",
       "full": "The last place has just been taken. Your request was not saved."
     },
@@ -210,14 +210,6 @@
     "duplicateJoin": "We already have your request. Please contact the organizer if you need to change it.",
     "duplicateProposal": "We already have this book proposal. Contact us if you’d like to update it.",
     "duplicateUpdates": "You’re already registered for new-group updates with this email address.",
-    "byEmail": {
-      "updates": "To join the waiting list, send your name and preferred meeting language. We’ll email you when groups open.",
-      "updatesSubject": "Book club waiting list",
-      "proposal": "Include your name, book title, preferred language and a short idea for the discussion.",
-      "proposalSubject": "Book proposal",
-      "session": "Tell us your name, the book title and the session date. Please wait for confirmation by email.",
-      "weekly": "You can also email your name and the book title to request a place for the whole weekly group. Please wait for confirmation."
-    },
     "weeklyRequiredFields": "Only your name and email are required."
   },
   "Privacy": {
@@ -225,9 +217,9 @@
     "intro": "This notice explains how Circolo del Libro in Padova uses the details you choose to submit.",
     "updated": "Updated 28 December 2026 · notice version 2026-12-28",
     "controllerTitle": "Who is responsible",
-    "controllerBody": "Amirhossein Fattahi organizes Circolo del Libro in Padova and is responsible for registration details and book proposals. Contact the organizer for questions about your data.",
+    "controllerBody": "For questions about how Circolo del Libro in Padova handles your data, use the contact form to reach the organizer.",
     "dataTitle": "What we collect",
-    "dataBody": "If you write to us, we receive your address and message. Opening an email link only opens your mail app. Our registration and proposal forms record your name, email, role, meeting language, site language, submission time, request status and notice version. Group requests include the book and meeting or weekly series. Proposals include a book title and any author details you provide. Phone, availability and a message are optional. Please avoid sensitive personal information.",
+    "dataBody": "If you write to us, we receive your address and message. Our registration and proposal forms record your name, email, role, meeting language, site language, submission time, request status and notice version. Group requests include the book and meeting or weekly series. Proposals include a book title and any author details you provide. Phone, availability and a message are optional. Please avoid sensitive personal information.",
     "purposeTitle": "Why we use it",
     "purposeBody": "To respond to your request, manage requests to join book clubs and sessions, review book proposals and contact you about relevant groups. Our legal basis is the legitimate interest in handling requests that people submit to this club. You can object or ask us to stop contacting you. Registering does not subscribe you to unrelated advertising.",
     "retentionTitle": "How long we keep it",
@@ -237,29 +229,24 @@
     "transfersTitle": "Service providers",
     "transfersBody": "Some providers may process information outside the European Economic Area. Their published privacy terms describe processing locations and transfer safeguards. We use these services only to operate the website and handle your request.",
     "rightsTitle": "Your choices and rights",
-    "rightsBody": "You can request access, correction or deletion, object to processing, or ask for a restriction by emailing the organizer. You can also complain to the Italian data protection authority, Garante per la protezione dei dati personali. Optional fields may be left blank. Withdrawing a request does not affect your ability to contact the club again.",
+    "rightsBody": "You can request access, correction or deletion, object to processing, or ask for a restriction through the contact form. You can also complain to the Italian data protection authority, Garante per la protezione dei dati personali. Optional fields may be left blank. Withdrawing a request does not affect your ability to contact the club again.",
     "spamTitle": "Anti-spam and website settings",
-    "spamBody": "Cloudflare Turnstile checks form submissions for spam. To limit repeated attempts we temporarily store keyed hashes of email and network addresses. The NEXT_LOCALE cookie remembers your preferred language. We do not use advertising trackers.",
-    "contact": "Email the organizer about privacy",
+    "spamBody": "Cloudflare Turnstile checks registrations and proposals for spam. To limit repeated attempts we temporarily store keyed hashes of email and network addresses. The NEXT_LOCALE cookie remembers your preferred language. We do not use advertising trackers.",
+    "contact": "Contact the organizer",
     "providers": "Provider privacy information",
     "authority": "Italian data protection authority"
   },
   "Contact": {
     "title": "Let’s talk books.",
     "intro": "Questions about a group, a session or your book proposal? Contact Circolo del Libro.",
-    "name": "Amirhossein Fattahi · Circolo del Libro, Padova",
-    "email": "Email Circolo del Libro",
     "statusTitle": "A little context helps",
-    "statusBody": "Include the book title or group name when you write. To leave a group and release your place, email us from the address you used to sign up.",
+    "statusBody": "Include the book title if relevant. To leave a group, use the same email address you signed up with.",
     "reply": "We aim to reply within 24 hours. If you have already sent a request, use the same email address when asking to update or remove your details.",
     "privacy": "Read the privacy notice",
-    "copy": "Copy email",
-    "copied": "Address copied",
-    "manual": "Select the address and copy it manually.",
     "message": "Your message",
     "send": "Send message",
     "sent": "Message sent. We’ll reply by email.",
-    "failed": "Delivery could not be confirmed. Retry or use the email below."
+    "failed": "Delivery could not be confirmed. Check your details and try again later."
   },
   "Footer": {
     "tagline": "Book clubs and shared conversations in Padova.",

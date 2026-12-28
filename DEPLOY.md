@@ -16,7 +16,7 @@ automatically deploys pushes to `main`.
 The Live registration health workflow checks the public health endpoint
 three times daily. Inspect failed runs in GitHub Actions and restore a paused
 database in Supabase before announcing signups. Monitoring cannot guarantee
-uptime. On a Turnstile failure visitors can retry or contact the organizer.
+uptime. On a Turnstile failure visitors can retry or use the Contact form.
 Never disable server verification to submit a failed challenge.
 
 **Completed on 4 November 2026:** the session migration was applied to the
