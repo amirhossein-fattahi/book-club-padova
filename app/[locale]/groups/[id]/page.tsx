@@ -1,3 +1,4 @@
+import AvailabilityWatcher from '@/components/AvailabilityWatcher';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -5,6 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { getPublishedGroups } from '@/lib/catalogue';
 import { formatSessionDate, formatWeeklyTime } from '@/lib/session-date';
 import { getPublicGroups, getRegistrationAvailability } from '@/lib/site';
+import GroupStatus from '@/components/GroupStatus';
 import BookCover from '@/components/BookCover';
 import RegistrationForm from '@/components/RegistrationForm';
 
@@ -27,6 +29,7 @@ export default async function GroupPage({ params }: Params) {
   const { sessions } = group;
   const t = await getTranslations('Groups');
   return <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:py-14">
+    <AvailabilityWatcher counts={{ [group.id]: group.remaining ?? null }} />
     <Link href="/groups" className="text-sm font-semibold text-clay-700 hover:underline">← {t('backToGroups')}</Link>
     <header className="mt-8 grid items-start gap-8 sm:grid-cols-[160px_minmax(0,1fr)] lg:grid-cols-[200px_minmax(0,1fr)]">
       <BookCover title={group.title} author={group.author} cover={group.cover} coverImage={group.coverImage} className="max-w-[160px] sm:max-w-none" />
@@ -37,8 +40,8 @@ export default async function GroupPage({ params }: Params) {
         <p className="mt-4 text-sm text-ink/70">{t('narratedBy', { name: group.facilitator })}</p>
         <div className="mt-5 flex flex-wrap gap-2 text-xs font-medium">
           <span className="rounded-full bg-clay-100 px-3 py-1.5 text-clay-800">{t(`languages.${group.meetingLanguage}`)}</span>
-          <span className="rounded-full bg-forest-500/10 px-3 py-1.5 text-forest-700">{t(group.enrollment)}</span>
-          <span className="rounded-full bg-white px-3 py-1.5 text-ink/70">{t('groupSize', { count: group.totalSeats })}</span>
+          <span className="rounded-full bg-forest-500/10 px-3 py-1.5 text-forest-700"><GroupStatus group={group} /></span>
+          {!group.weekly && <span className="rounded-full bg-white px-3 py-1.5 text-ink/70">{t('groupSize', { count: group.totalSeats })}</span>}
         </div>
         {group.enrollment === 'open' && <a href="#join" className="mt-6 inline-flex rounded-full bg-clay-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-clay-700">{t('joinTitle')} <span className="ml-2" aria-hidden="true">↓</span></a>}
       </div>
@@ -66,13 +69,8 @@ export default async function GroupPage({ params }: Params) {
     </section>
     <section id="join" className="mt-12 scroll-mt-24">
       <h2 className="font-serif text-2xl font-bold text-ink">{t(group.enrollment === 'open' ? 'joinTitle' : group.enrollment)}</h2>
-      {group.enrollment === 'open' ? <>
-        {open && <p className="mb-6 mt-3 text-sm text-ink/70">{t(group.weekly ? 'weeklyJoin' : 'joinIntro')}</p>}
-        <RegistrationForm kind="reader" group={group} registrationOpen={open} />
-      </> : <div className="mt-4 rounded-2xl border border-clay-100 bg-white p-6 text-ink/70">
-        <p>{t('closedBody')}</p>
-        <Link href="/groups#reader-interest" className="mt-4 inline-block font-semibold text-clay-700 underline">{t('formTitle')}</Link>
-      </div>}
+      {open && group.enrollment === 'open' && <p className="mb-6 mt-3 text-sm text-ink/70">{t(group.weekly ? 'weeklyJoin' : 'joinIntro')}</p>}
+      <RegistrationForm kind="reader" group={group} registrationOpen={open && group.remaining !== null} />
     </section>
   </div>;
 }

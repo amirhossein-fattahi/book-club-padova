@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { test, type TestContext } from 'node:test';
 import { checkPersistenceConfiguration, checkPersistenceHealth, consumeRegistrationRateLimit, saveRegistration } from '../lib/db';
 import { notifyNewRegistration } from '../lib/notify';
+import { getPublicGroups } from '../lib/site';
+import { GET as availability } from '../app/api/availability/route';
 import { checkCaptchaConfiguration, escapeHtml, rateLimitKey, verifyCaptcha } from '../lib/security';
 import { PRIVACY_NOTICE_VERSION, RegistrationStorageError, type Registration } from '../lib/registrations';
 
@@ -9,6 +11,25 @@ const registration: Registration = {
   role: 'reader', group_id: '', session_id: '', name: 'Test Reader', email: 'test@example.invalid', phone: '', meeting_language: 'either',
   availability: '', book_title: '', book_author: '', motivation: '', locale: 'it', privacy_notice_version: PRIVACY_NOTICE_VERSION
 };
+
+test('Outlive availability counts pending seats, closes at seven and reopens after withdrawal', async t => {
+  setEnvironment(t);
+  let taken = 0;
+  t.mock.method(globalThis, 'fetch', async (input: string, init: RequestInit) => {
+    const query = new URL(input).searchParams;
+    assert.equal(query.get('group_id'), 'eq.outlive');
+    assert.equal(query.get('status'), 'neq.withdrawn');
+    assert.equal(init.method, 'HEAD');
+    assert.equal(init.cache, 'no-store');
+    return new Response(null, { headers: { 'content-range': '*/' + taken } });
+  });
+  for (taken of [0, 1, 6, 7, 8, 6]) {
+    const [group] = await getPublicGroups('outlive');
+    assert.equal(group.enrollment, taken >= 7 ? 'full' : 'open');
+    const response = await availability();
+    assert.deepEqual(await response.json(), { outlive: Math.max(0, 7 - taken) });
+  }
+});
 
 function setEnvironment(t: TestContext, overrides: Record<string, string | undefined> = {}) {
   const variables: Record<string, string | undefined> = {

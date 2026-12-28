@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { BookGroup } from '@/data/groups';
 import { formatSessionDate } from '@/lib/session-date';
+import GroupStatus from '@/components/GroupStatus';
 import BookCover from './BookCover';
 
 export default function GroupCatalogue({ groups }: { groups: BookGroup[] }) {
@@ -53,12 +54,12 @@ export default function GroupCatalogue({ groups }: { groups: BookGroup[] }) {
           <div className="flex flex-1 flex-col border-t border-clay-100 px-5 py-5 sm:px-6">
             <div className="flex flex-wrap gap-2 text-xs font-medium">
               <span className="rounded-full bg-clay-50 px-3 py-1 text-clay-800">{t(`languages.${group.meetingLanguage}`)}</span>
-              <span className={`rounded-full px-3 py-1 ${group.enrollment === 'open' ? 'bg-forest-500/10 text-forest-700' : 'bg-clay-100 text-clay-800'}`}>{t(group.enrollment)}</span>
+              <span className={`rounded-full px-3 py-1 ${group.enrollment === 'open' ? 'bg-forest-500/10 text-forest-700' : 'bg-clay-100 text-clay-800'}`}><GroupStatus group={group} /></span>
             </div>
             <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-ink/50">{t('nextSession')}</p>
             <time dateTime={group.sessions[0].startsAt} className="mt-1 text-sm font-medium text-ink">{formatSessionDate(group.sessions[0].startsAt, locale)}</time>
             <p className="mt-2 text-sm text-ink/70">{group.location} · {t('minutes', { count: group.sessions[0].durationMinutes })}</p>
-            <p className="mt-2 text-sm text-ink/60">{t('groupSize', { count: group.totalSeats })}</p>
+            {!group.weekly && <p className="mt-2 text-sm text-ink/60">{t('groupSize', { count: group.totalSeats })}</p>}
             <Link href={`/groups/${group.id}`} className="mt-6 inline-flex items-center justify-center rounded-full border border-clay-300 px-5 py-2.5 text-sm font-semibold text-clay-800 transition-colors hover:bg-clay-50">{t('viewGroup')} <span className="ml-2" aria-hidden="true">→</span></Link>
           </div>
         </article>)}

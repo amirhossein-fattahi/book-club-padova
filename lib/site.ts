@@ -1,5 +1,5 @@
 import 'server-only';
-import { checkPersistenceHealth, weeklyGroupFull } from './db';
+import { checkPersistenceHealth, weeklyPlaces } from './db';
 import { getPublishedGroups, getUpcomingSessions } from './catalogue';
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://book-club-padova.vercel.app';
@@ -16,7 +16,7 @@ export async function getPublicGroups(id?: string) {
   return Promise.all(published.map(async group => {
     const sessions = getUpcomingSessions(group, now);
     // Keep meeting details and email contact available during storage outages.
-    const full = await weeklyGroupFull(group).catch(() => false);
-    return { ...group, sessions, enrollment: full ? 'full' as const : group.enrollment };
+    const remaining = await weeklyPlaces(group).catch(() => null);
+    return { ...group, sessions, remaining, enrollment: remaining === 0 ? 'full' as const : group.enrollment };
   }));
 }

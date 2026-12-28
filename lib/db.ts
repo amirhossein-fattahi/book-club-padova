@@ -52,16 +52,16 @@ function storageCode(code?: string): string {
   return ['42P01', '42703', 'PGRST202', 'PGRST204', 'PGRST205'].includes(code ?? '') ? 'DATABASE_SCHEMA_MISSING' : 'DATABASE_UNREACHABLE';
 }
 
-export async function weeklyGroupFull(group: BookGroup): Promise<boolean> {
-  if (!group.weekly || group.enrollment !== 'open') return false;
+export async function weeklyPlaces(group: BookGroup): Promise<number | undefined> {
+  if (!group.weekly || group.enrollment !== 'open') return undefined;
   const supabase = getSupabase();
   if (!supabase) {
-    return await countLocalRegistrations(path.join(process.cwd(), '.data'), group.id) >= group.totalSeats;
+    return Math.max(0, group.totalSeats - await countLocalRegistrations(path.join(process.cwd(), '.data'), group.id));
   }
   const { count, error } = await supabase.from('registrations').select('id', { count: 'exact', head: true })
     .eq('group_id', group.id).neq('status', 'withdrawn');
   if (error || count === null) throw new RegistrationStorageError('DATABASE_UNREACHABLE');
-  return count >= group.totalSeats;
+  return Math.max(0, group.totalSeats - count);
 }
 
 export async function saveRegistration(registration: Registration): Promise<'submitted' | 'duplicate' | 'full'> {

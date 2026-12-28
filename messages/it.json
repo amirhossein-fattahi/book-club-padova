@@ -102,6 +102,8 @@
     "groupSize": "Fino a {count} lettori",
     "open": "Iscrizioni aperte",
     "full": "Al completo",
+    "places": "{count, plural, one {# posto disponibile} other {# posti disponibili}}",
+    "unknown": "Disponibilità al momento non verificabile",
     "closed": "Iscrizioni chiuse",
     "timezone": "Tutti gli orari sono locali di Padova (Europe/Rome).",
     "backToGroups": "Tutti i gruppi di lettura",

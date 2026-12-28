@@ -1,3 +1,4 @@
+import AvailabilityWatcher from '@/components/AvailabilityWatcher';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getPublicGroups } from '@/lib/site';
 import GroupSpotlight from '@/components/GroupSpotlight';
@@ -20,6 +21,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   ];
   return (
     <div>
+      <AvailabilityWatcher counts={Object.fromEntries(published.map(item => [item.id, item.remaining ?? null]))} />
       <section className="relative overflow-hidden">
         <div className="mx-auto grid max-w-6xl items-center gap-7 px-4 py-8 sm:px-6 lg:grid-cols-2 lg:py-16">
           <div>

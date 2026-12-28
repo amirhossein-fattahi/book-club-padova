@@ -21,6 +21,8 @@ export interface BookGroup {
   /** One signup and one stable session ID for the entire weekly series. */
   weekly?: boolean;
   totalSeats: number;
+  /** Live weekly availability. Null indicates a temporary storage issue. */
+  remaining?: number | null;
   confirmed: boolean;
   enrollment: 'open' | 'full' | 'closed';
   cover: [string, string];

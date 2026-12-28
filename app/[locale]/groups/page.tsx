@@ -1,3 +1,4 @@
+import AvailabilityWatcher from '@/components/AvailabilityWatcher';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { GroupsBanner } from '@/components/Illustrations';
 import RegistrationForm from '@/components/RegistrationForm';
@@ -14,6 +15,7 @@ export default async function GroupsPage({ params }: { params: Promise<{ locale:
   const [{ open }, published] = await Promise.all([getRegistrationAvailability(), getPublicGroups()]);
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8 pb-10 sm:px-6">
+      <AvailabilityWatcher counts={Object.fromEntries(published.map(item => [item.id, item.remaining ?? null]))} />
       <header className="mx-auto max-w-2xl text-center">
         {published.length !== 1 && <GroupsBanner className="mx-auto mb-6 w-full max-w-lg" />}
         <h1 className="font-serif text-4xl font-bold text-ink">{t(published.length ? 'title' : 'empty')}</h1>

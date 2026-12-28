@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState, useEffect, useId, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { recruitmentInterestAction, type FormState } from '@/app/actions';
 import { Link } from '@/i18n/navigation';
@@ -45,6 +46,7 @@ export default function RegistrationForm({ kind, group, registrationOpen = true 
   const t = useTranslations('Registration');
   const groupT = useTranslations('Groups');
   const locale = useLocale();
+  const router = useRouter();
   const id = useId();
   const [state, formAction, pending] = useActionState(submitInterest, INITIAL);
   // Controlled values survive React's form reset when an action returns an error.
@@ -76,6 +78,10 @@ export default function RegistrationForm({ kind, group, registrationOpen = true 
       successRef.current?.focus();
     }
   }, [state]);
+
+  useEffect(() => {
+    if (group?.weekly && (state.status === 'success' || state.error === 'full')) router.refresh();
+  }, [group?.weekly, state, router]);
 
   function update(field: keyof Values, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
@@ -111,22 +117,30 @@ export default function RegistrationForm({ kind, group, registrationOpen = true 
   const contactOption = (
     <Link href="/contact" className="mt-4 inline-block font-semibold text-clay-800 underline underline-offset-4">{t('contact')}</Link>
   );
-  if (!registrationOpen) {
-    return (
-      <div className="mt-5 rounded-2xl border border-clay-100 bg-white p-6 sm:p-8">
-        <h3 className="font-serif text-xl font-bold text-ink">{t('unavailableTitle')}</h3>
-        {contactOption}
-        <Link href="/privacy" className="mt-5 inline-block text-sm underline">{t('privacyLink')}</Link>
-      </div>
-    );
-  }
-
   if (state.status === 'success') {
     return (
       <div ref={successRef} tabIndex={-1} role="status" aria-live="polite" className="rounded-2xl border border-forest-500/20 bg-forest-500/5 p-6 sm:p-8">
         <h3 className="font-serif text-2xl font-bold text-forest-700">{t(group ? 'joinedTitle' : kind === 'facilitator' ? 'proposalSavedTitle' : 'updatesSavedTitle')}</h3>
         <p className="mt-3 text-ink/80">{state.duplicate ? t(group ? 'duplicateJoin' : kind === 'facilitator' ? 'duplicateProposal' : 'duplicateUpdates') : t(group ? 'joinedBody' : kind === 'facilitator' ? 'proposalSavedBody' : 'updatesSavedBody', { name: state.name ?? values.name })}</p>
         {contactOption}
+      </div>
+    );
+  }
+
+  if (group && group.enrollment !== 'open') {
+    return <div className="mt-4 rounded-2xl border border-clay-100 bg-white p-6 text-ink/70">
+      {state.error === 'full' && <p role="alert">{t('errors.full')}</p>}
+      <p>{groupT('closedBody')}</p>
+      <Link href="/groups#reader-interest" className="mt-4 inline-block font-semibold text-clay-700 underline">{groupT('formTitle')}</Link>
+    </div>;
+  }
+
+  if (!registrationOpen) {
+    return (
+      <div className="mt-5 rounded-2xl border border-clay-100 bg-white p-6 sm:p-8">
+        <h3 className="font-serif text-xl font-bold text-ink">{t('unavailableTitle')}</h3>
+        {contactOption}
+        <Link href="/privacy" className="mt-5 inline-block text-sm underline">{t('privacyLink')}</Link>
       </div>
     );
   }
